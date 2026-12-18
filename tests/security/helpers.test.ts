@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { computeDealTotalKobo, createDealSchema } from "@/lib/deals/schemas";
+import { getServerSupabaseAdminEnv } from "@/lib/env";
 import {
   buildWhatsAppReminderUrl,
   formatNaira,
@@ -102,5 +103,21 @@ describe("deal schemas", () => {
     expect(computeDealTotalKobo(parsed.items, parsed.delivery_fee_kobo)).toBe(
       2650000,
     );
+  });
+});
+
+describe("env helpers", () => {
+  it("allows blank optional AI env vars when reading Supabase admin env", () => {
+    const prev = { ...process.env };
+    try {
+      process.env.NEXT_PUBLIC_SUPABASE_URL = "https://example.supabase.co";
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = "sb_publishable_test";
+      process.env.SUPABASE_SERVICE_ROLE_KEY = "sb_secret_test";
+      process.env.ANTHROPIC_API_KEY = "";
+      const env = getServerSupabaseAdminEnv();
+      expect(env.SUPABASE_SERVICE_ROLE_KEY).toBe("sb_secret_test");
+    } finally {
+      process.env = prev;
+    }
   });
 });
