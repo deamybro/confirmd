@@ -1,6 +1,7 @@
 import { z } from "zod";
-import { parseDecimalToKobo } from "@/lib/parsers";
+import { extractTimestamp, parseDecimalToKobo } from "@/lib/parsers";
 import {
+  normalizeCurrency,
   screenshotExtractionSchema,
   type ScreenshotExtraction,
 } from "@/lib/verification";
@@ -58,12 +59,15 @@ function normalizeNullableText(value: string | null | undefined): string | null 
   return trimmed.length > 0 ? trimmed : null;
 }
 
-function normalizeTimestamp(value: string | null | undefined): string | null {
+export function normalizeTimestamp(value: string | null | undefined): string | null {
   const text = normalizeNullableText(value);
   if (!text) return null;
   const ms = Date.parse(text);
-  if (Number.isNaN(ms)) return null;
-  return new Date(ms).toISOString();
+  if (!Number.isNaN(ms)) {
+    return new Date(ms).toISOString();
+  }
+  // Fallback handles Nigerian formats such as "18 Dec 2026, 14:30 WAT" that Date.parse rejects.
+  return extractTimestamp(text);
 }
 
 export async function extractScreenshotFields(params: {
@@ -88,7 +92,7 @@ export async function extractScreenshotFields(params: {
         return screenshotExtractionSchema.parse({
           bank_app: normalizeNullableText(parsed.bank_app),
           amount: normalizeRawAmountToKobo(parsed.amount),
-          currency: normalizeNullableText(parsed.currency)?.toUpperCase() ?? null,
+          currency: normalizeCurrency(parsed.currency),
           sender_name: normalizeNullableText(parsed.sender_name),
           recipient_name: normalizeNullableText(parsed.recipient_name),
           reference_or_session_id: normalizeNullableText(

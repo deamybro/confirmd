@@ -20,4 +20,4 @@ export { zenithParser } from "./zenith";
 export { opayParser } from "./opay";
 export { moniepointParser } from "./moniepoint";
 export { genericParser } from "./generic";
-export { parseDecimalToKobo } from "./utils";
+export { extractTimestamp, parseDecimalToKobo } from "./utils";

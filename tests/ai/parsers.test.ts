@@ -4,7 +4,10 @@ import {
   detectConfiguredAiProvider,
   extractJsonObjectText,
 } from "@/lib/ai/provider";
-import { normalizeRawAmountToKobo } from "@/lib/ai/screenshot-extractor";
+import {
+  normalizeRawAmountToKobo,
+  normalizeTimestamp,
+} from "@/lib/ai/screenshot-extractor";
 import {
   VERIFICATION_DISCLAIMER,
   verificationResultSchema,
@@ -50,6 +53,16 @@ describe("AI provider and JSON helpers", () => {
     expect(normalizeRawAmountToKobo(null)).toBeNull();
     expect(normalizeRawAmountToKobo("0.00")).toBeNull();
     expect(normalizeRawAmountToKobo("unreadable")).toBeNull();
+  });
+
+  it("normalizes Nigerian WAT screenshot timestamps that Date.parse rejects", () => {
+    expect(normalizeTimestamp("18 Dec 2026, 14:30 WAT")).toBe(
+      "2026-12-18T13:30:00.000Z",
+    );
+    expect(normalizeTimestamp("2026-12-18T13:30:00Z")).toBe(
+      "2026-12-18T13:30:00.000Z",
+    );
+    expect(normalizeTimestamp("not a date")).toBeNull();
   });
 
   it("validates chat parser drafts with nullable unknown prices", () => {
