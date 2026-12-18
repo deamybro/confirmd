@@ -93,7 +93,7 @@ flowchart LR
 
 ---
 
-## Setup
+## Setup (Supabase + Gemini or Claude)
 
 1. **Install dependencies:**
    ```bash
@@ -104,7 +104,7 @@ flowchart LR
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `SUPABASE_SERVICE_ROLE_KEY`
-   - `ANTHROPIC_API_KEY` (or optional `GEMINI_API_KEY`)
+   - `GEMINI_API_KEY` (from Google AI Studio — free tier available) **or** `ANTHROPIC_API_KEY` (Claude primary). If both are set, optional `AI_PROVIDER=gemini` or `AI_PROVIDER=anthropic` picks explicitly.
    - `NEXT_PUBLIC_APP_URL` (e.g. `http://localhost:3000`)
 3. **Apply Supabase migrations** in your project SQL Editor (in order):
    - `supabase/migrations/0001_initial_schema.sql`

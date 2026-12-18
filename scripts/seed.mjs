@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { createClient } from "@supabase/supabase-js";
 
 // Load .env.local if variables are not already exported in the shell.
@@ -20,24 +21,13 @@ function loadEnvFile(filePath) {
   }
 }
 
-loadEnvFile(path.resolve(process.cwd(), ".env.local"));
-
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-if (!supabaseUrl || !serviceRoleKey) {
-  console.error(
-    "Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY. Copy .env.example to .env.local first.",
-  );
-  process.exit(1);
-}
-
 const DEMO_EMAIL = process.env.SEED_DEMO_EMAIL || "demo.seller@confirmd.local";
 const DEMO_PASSWORD =
   process.env.SEED_DEMO_PASSWORD || randomBytes(18).toString("base64url");
 const GENESIS_HASH = "0".repeat(64);
 const SCREENSHOT_BUCKET = "payment-screenshots";
 
-function canonicalJson(value) {
+export function canonicalJson(value) {
   if (value === null || typeof value === "boolean" || typeof value === "number") {
     return JSON.stringify(value);
   }
@@ -58,7 +48,7 @@ function sha256Hex(input) {
   return createHash("sha256").update(input).digest("hex");
 }
 
-function computeEventHash({
+export function computeEventHash({
   prev_hash,
   seq,
   type,
@@ -83,9 +73,7 @@ function token() {
   return randomBytes(16).toString("base64url");
 }
 
-const admin = createClient(supabaseUrl, serviceRoleKey, {
-  auth: { autoRefreshToken: false, persistSession: false },
-});
+let admin;
 
 async function ensureDemoSeller() {
   const { data: listData, error: listErr } = await admin.auth.admin.listUsers({
@@ -173,6 +161,19 @@ async function appendChain(dealId, specs) {
 }
 
 async function main() {
+  loadEnvFile(path.resolve(process.cwd(), ".env.local"));
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!supabaseUrl || !serviceRoleKey) {
+    console.error(
+      "Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY. Copy .env.example to .env.local first.",
+    );
+    process.exit(1);
+  }
+  admin = createClient(supabaseUrl, serviceRoleKey, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
+
   const seller = await ensureDemoSeller();
   console.log(`Demo seller ready: ${seller.email} (${seller.id})`);
 
@@ -316,7 +317,67 @@ async function main() {
     {
       type: "PAYMENT_VERIFIED",
       actor: "system",
-      payload: { verdict: "VERIFIED", amount_kobo: 2500000 },
+      payload: {
+        verdict: "VERIFIED",
+        amount_kobo: 2500000,
+        verdict_result: {
+          verdict: "VERIFIED",
+          reasons: [
+            {
+              code: "CREDIT_ALERT",
+              field: "direction",
+              severity: "ok",
+              message: "Pasted alert is a credit alert.",
+            },
+            {
+              code: "AMOUNT_DEAL_MATCH",
+              field: "deal_total",
+              severity: "ok",
+              message: "Alert amount (₦25,000.00) matches the deal total exactly.",
+            },
+            {
+              code: "AMOUNT_SCREENSHOT_MATCH",
+              field: "amount",
+              severity: "ok",
+              message: "Screenshot amount (₦25,000.00) matches alert amount.",
+            },
+            {
+              code: "SENDER_NAME_MATCH",
+              field: "sender_name",
+              severity: "ok",
+              message: 'Sender names match ("Chinedu Okafor" vs "Chinedu Okafor").',
+            },
+            {
+              code: "REFERENCE_MATCH",
+              field: "reference",
+              severity: "ok",
+              message: "Reference matches (DEMO202612189901).",
+            },
+          ],
+          extraSignals: [
+            {
+              code: "EXPERIMENTAL_PARSER",
+              source: "metadata",
+              message:
+                "This alert parser is experimental (not yet validated on real bank samples). Double-check parsed fields against the raw alert text.",
+            },
+          ],
+          checks: {
+            hasAlert: true,
+            isCredit: true,
+            amountMatchesDealTotal: true,
+            amountMatchesScreenshot: true,
+            senderNameStatus: "match",
+            senderNameScore: 1,
+            referenceMatches: true,
+            withinTimeWindow: true,
+            timeDiffMinutes: 2,
+            isDuplicate: false,
+          },
+          disclaimer:
+            "Risk signals, not a guarantee. Confirm funds in your bank app before releasing goods.",
+        },
+      },
       created_at: at(15),
       new_status: "PAYMENT_VERIFIED",
     },
@@ -411,6 +472,54 @@ async function main() {
       payload: {
         verdict: "SUSPICIOUS",
         reason_codes: ["AMOUNT_DEAL_MISMATCH", "REFERENCE_MISMATCH"],
+        verdict_result: {
+          verdict: "SUSPICIOUS",
+          reasons: [
+            {
+              code: "AMOUNT_DEAL_MISMATCH",
+              field: "deal_total",
+              severity: "mismatch",
+              message:
+                "Amount mismatch: deal total is ₦25,000.00, but alert shows ₦2,500.00.",
+            },
+            {
+              code: "AMOUNT_SCREENSHOT_MISMATCH",
+              field: "amount",
+              severity: "mismatch",
+              message:
+                "Amount mismatch: alert shows ₦2,500.00, but screenshot shows ₦25,000.00.",
+            },
+            {
+              code: "REFERENCE_MISMATCH",
+              field: "reference",
+              severity: "mismatch",
+              message:
+                'Reference mismatch: alert shows "DEMO202612180001", while screenshot shows "DEMO-FAKE-000999".',
+            },
+          ],
+          extraSignals: [
+            {
+              code: "VISION_ANOMALY",
+              source: "vision",
+              message:
+                "Slightly tilted baseline and mismatched font weight on amount",
+            },
+          ],
+          checks: {
+            hasAlert: true,
+            isCredit: true,
+            amountMatchesDealTotal: false,
+            amountMatchesScreenshot: false,
+            senderNameStatus: "match",
+            senderNameScore: 1,
+            referenceMatches: false,
+            withinTimeWindow: null,
+            timeDiffMinutes: null,
+            isDuplicate: false,
+          },
+          disclaimer:
+            "Risk signals, not a guarantee. Confirm funds in your bank app before releasing goods.",
+        },
       },
       created_at: at(28),
       new_status: "PAYMENT_SUSPICIOUS",
@@ -498,7 +607,13 @@ async function main() {
   console.log("Note: Demo seller uses email magic-link login in the app.");
 }
 
-main().catch((err) => {
-  console.error("Seed failed:", err);
-  process.exit(1);
-});
+const isDirectRun =
+  Boolean(process.argv[1]) &&
+  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+
+if (isDirectRun) {
+  main().catch((err) => {
+    console.error("Seed failed:", err);
+    process.exit(1);
+  });
+}

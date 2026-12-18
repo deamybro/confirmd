@@ -190,6 +190,7 @@ export async function POST(request: NextRequest, context: RouteContext) {
         .filter((r) => r.severity === "mismatch")
         .map((r) => r.field),
       extra_signal_count: result.extraSignals.length,
+      verdict_result: result as unknown as Json,
     });
   } catch (err) {
     if (err instanceof InvalidTransitionError) {

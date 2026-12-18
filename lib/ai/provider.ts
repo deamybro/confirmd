@@ -13,12 +13,19 @@ export type AiCallOptions = {
 };
 
 export function detectConfiguredAiProvider(): AiProviderName | null {
+  const forced = process.env.AI_PROVIDER?.trim().toLowerCase();
+  if (forced === "gemini" && process.env.GEMINI_API_KEY?.trim()) {
+    return "gemini";
+  }
+  if (forced === "anthropic" && process.env.ANTHROPIC_API_KEY?.trim()) {
+    return "anthropic";
+  }
   if (process.env.ANTHROPIC_API_KEY?.trim()) return "anthropic";
   if (process.env.GEMINI_API_KEY?.trim()) return "gemini";
   return null;
 }
 
-function extractJsonObjectText(raw: string): string {
+export function extractJsonObjectText(raw: string): string {
   const trimmed = raw.trim();
   // Strip optional markdown code fences.
   const fenced = /^```(?:json)?\s*([\s\S]*?)\s*```$/i.exec(trimmed);

@@ -15,6 +15,7 @@ export {
 export {
   VERIFICATION_DISCLAIMER,
   screenshotExtractionSchema,
+  verificationResultSchema,
   type ExtraSignal,
   type ExtraSignalSource,
   type ReasonSeverity,

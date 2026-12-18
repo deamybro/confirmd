@@ -75,3 +75,47 @@ export type VerificationResult = {
   checks: VerificationChecks;
   disclaimer: string;
 };
+
+const verificationReasonSchema = z.object({
+  code: z.string(),
+  field: z.enum([
+    "alert",
+    "amount",
+    "deal_total",
+    "sender_name",
+    "reference",
+    "timestamp",
+    "currency",
+    "direction",
+    "duplicate",
+  ]),
+  severity: z.enum(["ok", "info", "warning", "mismatch"]),
+  message: z.string(),
+});
+
+const extraSignalSchema = z.object({
+  code: z.string(),
+  source: z.enum(["vision", "exif", "metadata", "status_text"]),
+  message: z.string(),
+});
+
+const verificationChecksSchema = z.object({
+  hasAlert: z.boolean(),
+  isCredit: z.boolean(),
+  amountMatchesDealTotal: z.boolean().nullable(),
+  amountMatchesScreenshot: z.boolean().nullable(),
+  senderNameStatus: z.enum(["match", "partial", "mismatch", "unavailable"]),
+  senderNameScore: z.number().nullable(),
+  referenceMatches: z.boolean().nullable(),
+  withinTimeWindow: z.boolean().nullable(),
+  timeDiffMinutes: z.number().nullable(),
+  isDuplicate: z.boolean(),
+});
+
+export const verificationResultSchema = z.object({
+  verdict: z.enum(["VERIFIED", "NOT_FOUND_YET", "SUSPICIOUS"]),
+  reasons: z.array(verificationReasonSchema),
+  extraSignals: z.array(extraSignalSchema),
+  checks: verificationChecksSchema,
+  disclaimer: z.string(),
+});

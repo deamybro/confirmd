@@ -40,7 +40,9 @@ const rawVisionSchema = z.object({
   visual_anomalies: z.array(z.string()).optional().default([]),
 });
 
-function normalizeRawAmountToKobo(raw: string | number | null): number | null {
+export function normalizeRawAmountToKobo(
+  raw: string | number | null,
+): number | null {
   if (raw === null || raw === undefined) return null;
   if (typeof raw === "number") {
     if (!Number.isFinite(raw) || raw <= 0) return null;

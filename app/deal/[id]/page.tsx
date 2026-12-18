@@ -4,6 +4,10 @@ import { getAppBaseUrl, isSupabaseConfigured } from "@/lib/env";
 import { verifyEventChain } from "@/lib/ledger";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import {
+  verificationResultSchema,
+  type VerificationResult,
+} from "@/lib/verification";
 import { DealDetailClient } from "./deal-detail-client";
 
 export const dynamic = "force-dynamic";
@@ -78,6 +82,25 @@ export default async function DealDetailPage({ params }: PageProps) {
 
   const chainCheck = verifyEventChain(events ?? []);
   const shareUrl = `${getAppBaseUrl()}/d/${deal.public_token}`;
+  const sharePath = `/d/${deal.public_token}`;
+
+  let initialVerdictResult: VerificationResult | null = null;
+  for (let i = (events?.length ?? 0) - 1; i >= 0; i -= 1) {
+    const ev = events?.[i];
+    if (
+      ev &&
+      (ev.type === "PAYMENT_VERIFIED" ||
+        ev.type === "PAYMENT_NOT_FOUND" ||
+        ev.type === "PAYMENT_SUSPICIOUS")
+    ) {
+      const candidate = ev.payload.verdict_result;
+      const parsed = verificationResultSchema.safeParse(candidate);
+      if (parsed.success) {
+        initialVerdictResult = parsed.data;
+        break;
+      }
+    }
+  }
 
   return (
     <AppShell
@@ -87,6 +110,7 @@ export default async function DealDetailPage({ params }: PageProps) {
     >
       <DealDetailClient
         shareUrl={shareUrl}
+        sharePath={sharePath}
         initialDeal={{
           id: deal.id,
           buyer_name: deal.buyer_name,
@@ -110,6 +134,7 @@ export default async function DealDetailPage({ params }: PageProps) {
         initialScreenshotUrl={screenshotUrl}
         initialScreenshotExtracted={latestShot?.extracted ?? null}
         initialReceiptToken={receipt?.public_token ?? null}
+        initialVerdictResult={initialVerdictResult}
       />
     </AppShell>
   );

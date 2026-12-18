@@ -10,6 +10,7 @@ import {
   ExternalLink,
   FileText,
   Loader2,
+  MessageCircle,
   PackageCheck,
   ShieldCheck,
   Truck,
@@ -18,7 +19,12 @@ import { ChainBadge } from "@/components/chain-badge";
 import { StatusBadge } from "@/components/status-badge";
 import { Timeline, type TimelineEventItem } from "@/components/timeline";
 import { VerdictCard } from "@/components/verdict-card";
-import { formatNaira, parseNairaInputToKobo } from "@/lib/format";
+import { UNPAID_STATUSES } from "@/lib/deals/schemas";
+import {
+  buildWhatsAppReminderUrl,
+  formatNaira,
+  parseNairaInputToKobo,
+} from "@/lib/format";
 import type { ChainVerificationResult } from "@/lib/ledger";
 import type { DealItem, DealStatus, Json } from "@/lib/types/database";
 import {
@@ -29,6 +35,7 @@ import {
 
 type DealDetailProps = {
   shareUrl: string;
+  sharePath: string;
   initialDeal: {
     id: string;
     buyer_name: string;
@@ -45,6 +52,7 @@ type DealDetailProps = {
   initialScreenshotUrl: string | null;
   initialScreenshotExtracted: Record<string, Json | undefined> | null;
   initialReceiptToken: string | null;
+  initialVerdictResult: VerificationResult | null;
 };
 
 function readStringField(
@@ -65,12 +73,14 @@ function readKoboAsNairaField(
 
 export function DealDetailClient({
   shareUrl,
+  sharePath,
   initialDeal,
   initialEvents,
   initialChainCheck,
   initialScreenshotUrl,
   initialScreenshotExtracted,
   initialReceiptToken,
+  initialVerdictResult,
 }: DealDetailProps) {
   const [status, setStatus] = useState<DealStatus>(initialDeal.status);
   const [events, setEvents] = useState<TimelineEventItem[]>(initialEvents);
@@ -98,7 +108,7 @@ export function DealDetailClient({
 
   const [verifying, setVerifying] = useState(false);
   const [verdictResult, setVerdictResult] = useState<VerificationResult | null>(
-    null,
+    initialVerdictResult,
   );
   const [verifyNotice, setVerifyNotice] = useState<string | null>(null);
 
@@ -126,9 +136,19 @@ export function DealDetailClient({
     setReceiptToken(data.receipt?.public_token ?? null);
   }
 
+  function resolveEffectiveShareUrl(): string {
+    if (
+      typeof window !== "undefined" &&
+      shareUrl.startsWith("http://localhost:3000")
+    ) {
+      return `${window.location.origin}${sharePath}`;
+    }
+    return shareUrl;
+  }
+
   async function handleCopyLink() {
     try {
-      await navigator.clipboard.writeText(shareUrl);
+      await navigator.clipboard.writeText(resolveEffectiveShareUrl());
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -358,13 +378,28 @@ export function DealDetailClient({
             )}
           </button>
           <Link
-            href={shareUrl}
+            href={sharePath}
             target="_blank"
             className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-white px-3 text-xs font-medium text-slate-800 hover:bg-slate-50"
           >
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             Preview buyer page
           </Link>
+          {UNPAID_STATUSES.has(status) ? (
+            <a
+              href={buildWhatsAppReminderUrl({
+                buyerName: initialDeal.buyer_name,
+                totalKobo: initialDeal.total_kobo,
+                dealUrl: shareUrl,
+              })}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-green-200 bg-green-50 px-3 text-xs font-medium text-green-800 hover:bg-green-100"
+            >
+              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              WhatsApp reminder
+            </a>
+          ) : null}
           {receiptToken ? (
             <Link
               href={`/r/${receiptToken}`}
