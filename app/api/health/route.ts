@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { detectConfiguredAiProvider } from "@/lib/ai/provider";
 import { isSupabaseConfigured } from "@/lib/env";
 
 export async function GET() {
@@ -6,6 +7,6 @@ export async function GET() {
     ok: true,
     service: "confirmd",
     supabaseConfigured: isSupabaseConfigured(),
-    anthropicConfigured: Boolean(process.env.ANTHROPIC_API_KEY),
+    aiProvider: detectConfiguredAiProvider(),
   });
 }
