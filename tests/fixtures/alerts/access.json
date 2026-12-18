@@ -1,0 +1,30 @@
+[
+  {
+    "id": "access-credit-standard",
+    "source": "synthetic-experimental",
+    "text": "Access Bank Credit Alert\nTxn: Credit\nAmt: N12,500\nFrom: AMINA BELLO TO 001***999\nTxn Ref: ACC202612184455\nDate: 2026-12-18 16:45:10\nBal: N88,000.00",
+    "expected": {
+      "bank": "access",
+      "amount": 1250000,
+      "currency": "NGN",
+      "direction": "credit",
+      "senderName": "AMINA BELLO",
+      "reference": "ACC202612184455",
+      "timestamp": "2026-12-18T15:45:10.000Z"
+    }
+  },
+  {
+    "id": "access-credit-lowercase",
+    "source": "synthetic-experimental",
+    "text": "accessmore alert: account credited with n7,500.25 from tunde adeyemi ref: acc99887766 on 18/12/26 2:30 PM. avail bal: n22,000",
+    "expected": {
+      "bank": "access",
+      "amount": 750025,
+      "currency": "NGN",
+      "direction": "credit",
+      "senderName": "tunde adeyemi",
+      "reference": "acc99887766",
+      "timestamp": "2026-12-18T13:30:00.000Z"
+    }
+  }
+]

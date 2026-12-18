@@ -1,0 +1,30 @@
+[
+  {
+    "id": "opay-credit-received",
+    "source": "synthetic-experimental",
+    "text": "OPay Credit Alert\nYou have received ₦8,000.00\nSender Name: IBRAHIM MUSA\nOrder No: OP26121899887766\nTime: Dec 18, 2026 4:05 PM\nBalance: ₦21,500.00",
+    "expected": {
+      "bank": "opay",
+      "amount": 800000,
+      "currency": "NGN",
+      "direction": "credit",
+      "senderName": "IBRAHIM MUSA",
+      "reference": "OP26121899887766",
+      "timestamp": "2026-12-18T15:05:00.000Z"
+    }
+  },
+  {
+    "id": "opay-credit-compact",
+    "source": "synthetic-experimental",
+    "text": "OPay: Payment received N15,000 from GRACE OKON. Ref: 261218OP123456. 2026-12-18T12:00:00Z",
+    "expected": {
+      "bank": "opay",
+      "amount": 1500000,
+      "currency": "NGN",
+      "direction": "credit",
+      "senderName": "GRACE OKON",
+      "reference": "261218OP123456",
+      "timestamp": "2026-12-18T12:00:00.000Z"
+    }
+  }
+]

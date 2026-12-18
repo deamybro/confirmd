@@ -1,0 +1,30 @@
+[
+  {
+    "id": "zenith-credit-symbol",
+    "source": "synthetic-experimental",
+    "text": "Zenith Bank Credit Alert\nYou received ₦45,000.00 from NGOZI EZE\nSession ID: 00001526121811223344\nDate: 18 Dec 2026 11:22 AM\nAvail Bal: ₦190,000.00",
+    "expected": {
+      "bank": "zenith",
+      "amount": 4500000,
+      "currency": "NGN",
+      "direction": "credit",
+      "senderName": "NGOZI EZE",
+      "reference": "00001526121811223344",
+      "timestamp": "2026-12-18T10:22:00.000Z"
+    }
+  },
+  {
+    "id": "zenith-debit-alert",
+    "source": "synthetic-experimental",
+    "text": "ZenithBank Debit Alert Amt: NGN 3,200.00 DR TRN: ZBN11223344 18-12-2026 10:05 Avail Bal: NGN 15,000.00",
+    "expected": {
+      "bank": "zenith",
+      "amount": 320000,
+      "currency": "NGN",
+      "direction": "debit",
+      "senderName": null,
+      "reference": "ZBN11223344",
+      "timestamp": "2026-12-18T09:05:00.000Z"
+    }
+  }
+]

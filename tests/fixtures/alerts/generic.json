@@ -1,0 +1,30 @@
+[
+  {
+    "id": "generic-unknown-bank-credit",
+    "source": "synthetic-experimental",
+    "text": "Credit Alert: 5,000.00 NGN received from SAMUEL DANJUMA. Reference: UNK20261218099. 18/12/2026 13:10",
+    "expected": {
+      "bank": "unknown",
+      "amount": 500000,
+      "currency": "NGN",
+      "direction": "credit",
+      "senderName": "SAMUEL DANJUMA",
+      "reference": "UNK20261218099",
+      "timestamp": "2026-12-18T12:10:00.000Z"
+    }
+  },
+  {
+    "id": "generic-balance-not-amount",
+    "source": "synthetic-experimental",
+    "text": "Avail Bal: NGN 99,000.00\nCredit Alert! Amt: NGN 1,250.75\nFrom: BOLA AJAYI",
+    "expected": {
+      "bank": "unknown",
+      "amount": 125075,
+      "currency": "NGN",
+      "direction": "credit",
+      "senderName": "BOLA AJAYI",
+      "reference": null,
+      "timestamp": null
+    }
+  }
+]

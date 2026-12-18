@@ -1,0 +1,30 @@
+[
+  {
+    "id": "moniepoint-credit-business",
+    "source": "synthetic-experimental",
+    "text": "Moniepoint Credit Alert\nAmount Received: NGN 32,000.00\nSender: KEMI BALOGUN\nSession ID: 090405261218170001\nDate: 18/12/2026 17:00\nBalance: NGN 120,000.00",
+    "expected": {
+      "bank": "moniepoint",
+      "amount": 3200000,
+      "currency": "NGN",
+      "direction": "credit",
+      "senderName": "KEMI BALOGUN",
+      "reference": "090405261218170001",
+      "timestamp": "2026-12-18T16:00:00.000Z"
+    }
+  },
+  {
+    "id": "moniepoint-debit-alert",
+    "source": "synthetic-experimental",
+    "text": "Moniepoint Debit Alert\nYou sent ₦4,500.00\nRef: MNP202612180077\n18-Dec-2026 08:20 AM\nAvail Bal: ₦14,000.00",
+    "expected": {
+      "bank": "moniepoint",
+      "amount": 450000,
+      "currency": "NGN",
+      "direction": "debit",
+      "senderName": null,
+      "reference": "MNP202612180077",
+      "timestamp": "2026-12-18T07:20:00.000Z"
+    }
+  }
+]
