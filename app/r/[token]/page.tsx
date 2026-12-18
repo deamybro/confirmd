@@ -131,7 +131,7 @@ export default async function ReceiptPage({ params }: PageProps) {
           </div>
         </dl>
 
-        <div className="mt-5 divide-y divide-[var(--border)] rounded-xl border border-[var(--border)]">
+        <div className="mt-5 overflow-hidden divide-y divide-[var(--border)] rounded-xl border border-[var(--border)]">
           {deal.items.map((item, idx) => (
             <div
               key={`${item.name}-${idx}`}
