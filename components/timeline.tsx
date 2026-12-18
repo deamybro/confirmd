@@ -23,37 +23,67 @@ export type TimelineEventItem = {
 const EVENT_LABELS: Record<string, string> = {
   DEAL_CREATED: "Deal created",
   TERMS_CONFIRMED: "Buyer confirmed terms",
-  PAYMENT_REPORTED: "Transfer screenshot uploaded",
+  PAYMENT_REPORTED: "Screenshot uploaded",
   PAYMENT_VERIFIED: "Payment verified",
-  PAYMENT_NOT_FOUND: "Bank alert not found yet",
-  PAYMENT_SUSPICIOUS: "Payment flagged suspicious",
+  PAYMENT_NOT_FOUND: "Alert not found yet",
+  PAYMENT_SUSPICIOUS: "Flagged suspicious",
   DISPATCHED: "Order dispatched",
-  DISPATCH_OVERRIDE: "Dispatched without verification (override)",
+  DISPATCH_OVERRIDE: "Dispatch override (logged)",
   DELIVERED: "Order delivered",
 };
 
-function renderEventIcon(type: string) {
+function getEventNode(type: string): { icon: React.ReactNode; ring: string } {
   switch (type) {
     case "DEAL_CREATED":
-      return <FilePlus2 className="h-4 w-4 text-slate-600" aria-hidden="true" />;
+      return {
+        icon: <FilePlus2 className="h-3.5 w-3.5 text-slate-700" aria-hidden="true" />,
+        ring: "border-slate-200 bg-slate-50",
+      };
     case "TERMS_CONFIRMED":
-      return <Handshake className="h-4 w-4 text-teal-700" aria-hidden="true" />;
+      return {
+        icon: <Handshake className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />,
+        ring: "border-teal-200 bg-teal-50",
+      };
     case "PAYMENT_REPORTED":
-      return <Upload className="h-4 w-4 text-amber-700" aria-hidden="true" />;
+      return {
+        icon: <Upload className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />,
+        ring: "border-amber-200 bg-amber-50",
+      };
     case "PAYMENT_VERIFIED":
-      return <CheckCircle2 className="h-4 w-4 text-green-700" aria-hidden="true" />;
+      return {
+        icon: <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />,
+        ring: "border-emerald-200 bg-emerald-50",
+      };
     case "PAYMENT_NOT_FOUND":
-      return <Clock className="h-4 w-4 text-amber-700" aria-hidden="true" />;
+      return {
+        icon: <Clock className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />,
+        ring: "border-amber-200 bg-amber-50",
+      };
     case "PAYMENT_SUSPICIOUS":
-      return <AlertTriangle className="h-4 w-4 text-red-700" aria-hidden="true" />;
+      return {
+        icon: <AlertTriangle className="h-3.5 w-3.5 text-red-700" aria-hidden="true" />,
+        ring: "border-red-200 bg-red-50",
+      };
     case "DISPATCHED":
-      return <Truck className="h-4 w-4 text-teal-700" aria-hidden="true" />;
+      return {
+        icon: <Truck className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />,
+        ring: "border-teal-200 bg-teal-50",
+      };
     case "DISPATCH_OVERRIDE":
-      return <AlertTriangle className="h-4 w-4 text-amber-700" aria-hidden="true" />;
+      return {
+        icon: <AlertTriangle className="h-3.5 w-3.5 text-amber-800" aria-hidden="true" />,
+        ring: "border-amber-300 bg-amber-100",
+      };
     case "DELIVERED":
-      return <PackageCheck className="h-4 w-4 text-green-700" aria-hidden="true" />;
+      return {
+        icon: <PackageCheck className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />,
+        ring: "border-emerald-200 bg-emerald-50",
+      };
     default:
-      return <Clock className="h-4 w-4 text-slate-500" aria-hidden="true" />;
+      return {
+        icon: <Clock className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />,
+        ring: "border-slate-200 bg-slate-50",
+      };
   }
 }
 
@@ -89,36 +119,43 @@ export function Timeline({ events }: { events: ReadonlyArray<TimelineEventItem> 
       {events.map((event, index) => {
         const isLast = index === events.length - 1;
         const subtext = getEventSubtext(event);
+        const node = getEventNode(event.type);
+
         return (
-          <li key={`${event.seq}-${event.type}`} className="relative flex gap-3 pb-4 last:pb-0">
+          <li
+            key={`${event.seq}-${event.type}`}
+            className="relative flex gap-3 pb-4 last:pb-0"
+          >
             {!isLast ? (
               <span
                 aria-hidden="true"
-                className="absolute left-4 top-8 h-[calc(100%-1.5rem)] w-px bg-[var(--border)]"
+                className="absolute left-[15px] top-8 h-[calc(100%-1.5rem)] w-[2px] rounded-full bg-slate-200/80"
               />
             ) : null}
-            <div className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-white">
-              {renderEventIcon(event.type)}
+            <div
+              className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${node.ring}`}
+            >
+              {node.icon}
             </div>
             <div className="min-w-0 flex-1 pt-0.5">
               <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
-                <p className="text-sm font-medium text-slate-900">
+                <p className="text-sm font-semibold tracking-tight text-slate-900">
                   {EVENT_LABELS[event.type] ?? event.type}
                 </p>
-                <span className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
+                <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
                   {event.actor}
                 </span>
               </div>
-              <p className="mt-0.5 text-xs text-[var(--text-muted)] tabular-nums">
-                {formatShortDateTime(event.created_at)}
+              <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)] tabular-nums">
+                <span>{formatShortDateTime(event.created_at)}</span>
                 {event.hash ? (
-                  <span className="ml-2 font-mono text-[10px] text-slate-400">
+                  <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-500">
                     #{event.seq} · {event.hash.slice(0, 8)}
                   </span>
                 ) : null}
-              </p>
+              </div>
               {subtext ? (
-                <p className="mt-1 rounded-lg bg-slate-50 px-2.5 py-1.5 text-xs text-slate-700">
+                <p className="mt-1.5 rounded-lg border border-slate-200/80 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-700">
                   {subtext}
                 </p>
               ) : null}

@@ -1,16 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f8fafc;
+  --bg: #eef2f5;
   --surface: #ffffff;
   --surface-subtle: #f1f5f9;
-  --border: #e5e7eb;
-  --border-strong: #d1d5db;
-  --text: #0f172a;
-  --text-muted: #64748b;
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.14);
+  --text: #0b1220;
+  --text-muted: #526071;
   --accent: #0f766e;
   --accent-hover: #0d9488;
+  --accent-bright: #14b8a6;
   --accent-soft: rgba(15, 118, 110, 0.1);
+  --obsidian-a: #072221;
+  --obsidian-b: #0b3633;
+  --obsidian-c: #0d4a44;
 }
 
 @theme inline {
@@ -18,7 +22,8 @@
   --color-foreground: var(--text);
   --color-surface: var(--surface);
   --color-accent: var(--accent);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 * {
@@ -28,6 +33,11 @@
 html,
 body {
   background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(15, 118, 110, 0.09), transparent 65%),
+    radial-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+  background-attachment: fixed;
   color: var(--text);
   min-height: 100%;
   overflow-x: hidden;
@@ -35,6 +45,44 @@ body {
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.card-elevated {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 10px 30px -14px rgba(15, 23, 42, 0.08);
+}
+
+.card-interactive {
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+.card-interactive:hover {
+  border-color: rgba(15, 118, 110, 0.25);
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.05),
+    0 16px 36px -18px rgba(15, 118, 110, 0.16);
+}
+
+.hero-obsidian {
+  background:
+    radial-gradient(ellipse 80% 90% at 95% -10%, rgba(20, 184, 166, 0.28), transparent 55%),
+    radial-gradient(ellipse 60% 70% at 0% 110%, rgba(16, 185, 129, 0.16), transparent 60%),
+    linear-gradient(145deg, var(--obsidian-a) 0%, var(--obsidian-b) 55%, var(--obsidian-c) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 18px 40px -20px rgba(7, 34, 33, 0.55);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -50,6 +98,7 @@ body {
   html,
   body {
     background: #ffffff !important;
+    background-image: none !important;
     color: #000000 !important;
   }
 
@@ -57,11 +106,16 @@ body {
     display: none !important;
   }
 
+  .hero-obsidian {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+  }
+
   .print-sheet {
-    border: 1px solid #d1d5db !important;
+    border: 1px solid #cbd5e1 !important;
     box-shadow: none !important;
     margin: 0 !important;
     max-width: none !important;
-    padding: 16px !important;
   }
 }

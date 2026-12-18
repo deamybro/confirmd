@@ -145,7 +145,7 @@ export function CatalogClient({
 
       <form
         onSubmit={handleAdd}
-        className="space-y-3 rounded-2xl border border-[var(--border)] bg-white p-4 sm:p-5"
+        className="card-elevated space-y-3 rounded-3xl p-5"
       >
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-12">
           <input
@@ -183,7 +183,7 @@ export function CatalogClient({
         ) : null}
       </form>
 
-      <section className="rounded-2xl border border-[var(--border)] bg-white">
+      <section className="card-elevated overflow-hidden rounded-3xl">
         {items.length === 0 ? (
           <div className="flex flex-col items-center justify-center px-4 py-10 text-center">
             <Tag className="h-7 w-7 text-slate-300" aria-hidden="true" />

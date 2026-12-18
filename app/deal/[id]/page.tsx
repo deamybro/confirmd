@@ -107,6 +107,7 @@ export default async function DealDetailPage({ params }: PageProps) {
       businessName={profile?.business_name}
       userEmail={user.email}
       activeNav="deals"
+      wide
     >
       <DealDetailClient
         shareUrl={shareUrl}

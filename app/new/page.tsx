@@ -37,6 +37,7 @@ export default async function NewDealPage() {
       businessName={profile?.business_name}
       userEmail={user.email}
       activeNav="new"
+      wide
     >
       <NewDealClient catalogCount={count ?? 0} />
     </AppShell>
