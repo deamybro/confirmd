@@ -47,16 +47,13 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
               className="mt-0.5 h-4 w-4 shrink-0 text-amber-600"
               aria-hidden="true"
             />
-            <div className="space-y-1">
+            <div className="min-w-0 flex-1 space-y-1">
               <p className="font-medium">Supabase setup required</p>
               <p className="text-xs leading-relaxed text-amber-800">
-                Copy <code className="font-mono">.env.example</code> to{" "}
-                <code className="font-mono">.env.local</code>, add your project
-                URL and keys, and apply{" "}
-                <code className="font-mono">
-                  supabase/migrations/0001_initial_schema.sql
-                </code>
-                .
+                Copy <code className="font-mono break-all">.env.example</code> to{" "}
+                <code className="font-mono break-all">.env.local</code>, add your project
+                URL and keys, and apply the SQL migrations in{" "}
+                <code className="font-mono break-all">supabase/migrations/</code>.
               </p>
             </div>
           </div>
