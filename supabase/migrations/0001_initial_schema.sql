@@ -156,11 +156,32 @@ create trigger deal_events_no_delete
   for each row execute function public.prevent_deal_events_mutation();
 
 -- ---------------------------------------------------------------------------
--- 3. Row Level Security (RLS)
+-- 3. Explicit Grants + Row Level Security (RLS)
 -- Sellers can only access their own rows.
 -- Buyers have NO direct table access; public links go through server routes
 -- that validate public_token using the service role key.
+-- Explicit grants ensure tables work even if "Grant API access to new tables
+-- automatically" was left unchecked during project creation.
 -- ---------------------------------------------------------------------------
+
+grant usage on schema public to authenticated, service_role;
+
+grant select, insert, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.catalog_items to authenticated;
+grant select, insert, update, delete on public.deals to authenticated;
+grant select on public.deal_events to authenticated;
+grant select, insert, update on public.alerts to authenticated;
+grant select, insert on public.screenshots to authenticated;
+grant select, insert on public.receipts to authenticated;
+
+grant all on public.profiles,
+  public.catalog_items,
+  public.deals,
+  public.deal_events,
+  public.alerts,
+  public.screenshots,
+  public.receipts
+  to service_role;
 
 alter table public.profiles enable row level security;
 alter table public.catalog_items enable row level security;
