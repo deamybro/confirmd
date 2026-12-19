@@ -134,7 +134,7 @@ export function LoginForm({
       <button
         type="submit"
         disabled={status === "sending" || status === "sent" || !supabaseReady}
-        className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 text-sm font-semibold text-white transition-transform hover:bg-[var(--accent-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60"
+        className="btn-primary flex h-12 w-full items-center justify-center gap-2 rounded-2xl px-4 text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-55"
       >
         {status === "sending" ? (
           <>

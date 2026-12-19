@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { LayoutList, LogOut, Plus, ShieldCheck, Tag } from "lucide-react";
+import { LayoutList, LogOut, Plus, Tag } from "lucide-react";
+import { ConfirmdLogo } from "./brand-logo";
 
 type AppShellProps = {
   businessName?: string | null;
@@ -32,26 +33,17 @@ export function AppShell({
         >
           <Link
             href="/"
-            className="flex min-w-0 items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="min-w-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
-            <div className="hero-obsidian flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-emerald-300 shadow-sm">
-              <ShieldCheck className="h-4.5 w-4.5" aria-hidden="true" />
-            </div>
-            <div className="min-w-0">
-              <p className="truncate text-sm font-bold tracking-tight text-slate-950">
-                {businessName?.trim() || "Confirmd"}
-              </p>
-              {userEmail ? (
-                <p className="hidden truncate text-[11px] font-medium text-[var(--text-muted)] sm:block">
-                  {userEmail}
-                </p>
-              ) : null}
-            </div>
+            <ConfirmdLogo
+              label={businessName?.trim() || undefined}
+              sublabel={userEmail ?? undefined}
+            />
           </Link>
 
           <nav
             aria-label="Primary"
-            className="hidden items-center gap-1 rounded-xl border border-[var(--border)] bg-slate-100/80 p-1 sm:flex"
+            className="hidden items-center gap-1 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-1 sm:flex"
           >
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
@@ -63,8 +55,8 @@ export function AppShell({
                   aria-current={active ? "page" : undefined}
                   className={`inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-all ${
                     active
-                      ? "bg-white text-slate-950 shadow-sm"
-                      : "text-[var(--text-muted)] hover:text-slate-900"
+                      ? "bg-[#0A1222] text-white shadow-sm"
+                      : "text-[var(--text-muted)] hover:text-[#0A1120]"
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -77,7 +69,7 @@ export function AppShell({
           <form action="/auth/signout" method="post">
             <button
               type="submit"
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-white px-3 text-xs font-semibold text-slate-700 shadow-xs transition-all hover:bg-slate-50 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] active:scale-[0.98]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-white px-3 text-xs font-semibold text-slate-700 shadow-xs transition-all hover:bg-slate-50 hover:text-[#0A1120] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] active:scale-[0.98]"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">Sign out</span>
@@ -96,7 +88,7 @@ export function AppShell({
 
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-3 bottom-3 z-30 rounded-2xl border border-slate-900/10 bg-white/95 p-1.5 shadow-[0_12px_32px_-8px_rgba(15,23,42,0.22)] backdrop-blur-md sm:hidden"
+        className="fixed inset-x-3 bottom-3 z-30 rounded-2xl border border-[#0A1222]/12 bg-white/95 p-1.5 shadow-[0_14px_34px_-10px_rgba(10,17,32,0.28)] backdrop-blur-md sm:hidden"
       >
         <div className="grid grid-cols-3 gap-1">
           {NAV_ITEMS.map((item) => {
@@ -109,7 +101,7 @@ export function AppShell({
                 aria-current={active ? "page" : undefined}
                 className={`flex h-12 flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition-all ${
                   active
-                    ? "bg-[var(--accent)] text-white shadow-sm"
+                    ? "bg-[#0A1222] text-[#34F5B0] shadow-sm"
                     : "text-slate-500 hover:bg-slate-100 hover:text-slate-900"
                 }`}
               >

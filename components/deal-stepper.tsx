@@ -60,23 +60,23 @@ export function DealStepper({
           let circleClass = "";
           if (hasDanger) {
             circleClass = isDark
-              ? "bg-red-500 text-white ring-4 ring-red-400/30"
-              : "bg-red-600 text-white ring-4 ring-red-100";
+              ? "bg-rose-500 text-white ring-4 ring-rose-400/30"
+              : "bg-rose-600 text-white ring-4 ring-rose-100";
           } else if (hasWarning) {
             circleClass = isDark
               ? "bg-amber-400 text-amber-950 ring-4 ring-amber-300/30"
               : "bg-amber-500 text-white ring-4 ring-amber-100";
           } else if (completed) {
             circleClass = isDark
-              ? "bg-emerald-400 text-[#072221]"
+              ? "bg-[#10E59B] text-[#0A1222]"
               : "bg-[var(--accent)] text-white";
           } else if (isCurrent) {
             circleClass = isDark
-              ? "bg-white text-[#072221] ring-4 ring-white/20"
+              ? "bg-white text-[#0A1222] ring-4 ring-[#10E59B]/25"
               : "bg-white text-[var(--accent)] border-2 border-[var(--accent)] ring-4 ring-[var(--accent-soft)]";
           } else {
             circleClass = isDark
-              ? "bg-white/10 text-white/50 border border-white/15"
+              ? "bg-white/8 text-slate-300/55 border border-white/15"
               : "bg-slate-100 text-slate-400 border border-slate-200";
           }
 
@@ -91,7 +91,7 @@ export function DealStepper({
                   className={`absolute left-[calc(50%+14px)] right-[calc(-50%+14px)] top-3.5 h-[2px] rounded-full ${
                     connectorDone
                       ? isDark
-                        ? "bg-emerald-400"
+                        ? "bg-[#10E59B]"
                         : "bg-[var(--accent)]"
                       : isDark
                         ? "bg-white/15"

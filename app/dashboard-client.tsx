@@ -45,7 +45,7 @@ function initialsFor(name: string): string {
 function accentStripeClass(status: DealStatus): string {
   switch (status) {
     case "PAYMENT_SUSPICIOUS":
-      return "bg-red-500";
+      return "bg-rose-500";
     case "PAYMENT_NOT_FOUND":
     case "PAYMENT_REPORTED":
       return "bg-amber-400";
@@ -102,18 +102,18 @@ export function DashboardClient({
       <section className="hero-obsidian overflow-hidden rounded-3xl p-5 text-white sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-200/80">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#34F5B0]">
               <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
               Verified volume
             </div>
-            <p className="mt-1.5 text-3xl font-extrabold tracking-tight text-white tabular-nums sm:text-4xl">
+            <p className="mt-1.5 text-3xl font-extrabold tracking-[-0.03em] text-white tabular-nums sm:text-4xl">
               {formatNairaCompact(verifiedTotalKobo)}
             </p>
           </div>
 
           <Link
             href="/new"
-            className="inline-flex h-11 items-center gap-1.5 rounded-2xl bg-white px-4 text-sm font-bold text-[#072221] shadow-md transition-all hover:bg-emerald-50 active:scale-[0.98]"
+            className="inline-flex h-11 items-center gap-1.5 rounded-2xl bg-[#10E59B] px-4 text-sm font-bold text-[#0A1222] shadow-md transition-all hover:bg-[#34F5B0] active:scale-[0.98]"
           >
             <Plus className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
             New deal
@@ -153,7 +153,7 @@ export function DashboardClient({
             </div>
             <div className="h-2 w-full overflow-hidden rounded-full bg-white/12">
               <div
-                className="h-full rounded-full bg-emerald-400 transition-all"
+                className="h-full rounded-full bg-gradient-to-r from-[#10B981] to-[#34F5B0] transition-all"
                 style={{ width: `${verifiedPct}%` }}
               />
             </div>

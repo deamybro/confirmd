@@ -16,6 +16,7 @@ import {
   StickyNote,
   UploadCloud,
 } from "lucide-react";
+import { ConfirmdLogo } from "@/components/brand-logo";
 import { ChainBadge } from "@/components/chain-badge";
 import { DealStepper } from "@/components/deal-stepper";
 import { StatusBadge } from "@/components/status-badge";
@@ -198,22 +199,13 @@ export function BuyerDealClient({
     <div className="min-h-dvh pb-10">
       {/* Slim trusted brand bar */}
       <header className="sticky top-0 z-20 border-b border-[var(--border)] bg-white/85 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-4xl items-center justify-between gap-3 px-4 sm:px-6">
-          <div className="flex min-w-0 items-center gap-2">
-            <div className="hero-obsidian flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-emerald-300">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-            </div>
-            <div className="min-w-0 leading-tight">
-              <p className="text-sm font-bold tracking-tight text-slate-950">
-                Confirmd
-              </p>
-              <p className="hidden text-[10px] font-medium text-[var(--text-muted)] sm:block">
-                Verified deal link · No login required
-              </p>
-            </div>
-          </div>
+        <div className="mx-auto flex h-16 max-w-4xl items-center justify-between gap-3 px-4 sm:px-6">
+          <ConfirmdLogo
+            size="sm"
+            sublabel="Verified deal link · No login needed"
+          />
           <div className="flex items-center gap-2">
-            <span className="hidden rounded-full border border-[var(--border)] bg-slate-50 px-2.5 py-1 font-mono text-[10px] font-medium text-slate-600 sm:inline-flex">
+            <span className="hidden rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1 font-mono text-[10px] font-medium text-slate-600 sm:inline-flex">
               <Lock className="mr-1 h-3 w-3 text-slate-400" aria-hidden="true" />
               {token.slice(0, 8)}
             </span>
@@ -247,16 +239,32 @@ export function BuyerDealClient({
                 </div>
 
                 <div className="mt-6">
-                  <p className="text-xs font-medium uppercase tracking-wider text-emerald-100/70">
+                  {initialDeal.buyer_name?.trim() ? (
+                    <p className="mb-1 text-xs font-medium text-slate-300">
+                      Hi {initialDeal.buyer_name.trim()}, please review your order
+                    </p>
+                  ) : null}
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#34F5B0]/90">
                     Total due
                   </p>
-                  <p className="mt-1 text-4xl font-extrabold tracking-tight text-white tabular-nums sm:text-[42px]">
+                  <p className="mt-1 text-4xl font-extrabold tracking-[-0.03em] text-white tabular-nums sm:text-[44px]">
                     {formatNaira(initialDeal.total_kobo)}
                   </p>
                 </div>
 
-                <div className="mt-6 rounded-2xl bg-white/8 px-3.5 py-3.5 ring-1 ring-white/12">
+                <div className="mt-6 rounded-2xl bg-white/7 px-3.5 py-3.5 ring-1 ring-white/12">
                   <DealStepper status={status} variant="dark" />
+                </div>
+
+                <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-medium text-slate-200/85">
+                  <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-2.5 py-1">
+                    <Lock className="h-3 w-3 text-[#34F5B0]" aria-hidden="true" />
+                    Hash-chained log
+                  </span>
+                  <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-2.5 py-1">
+                    <ShieldCheck className="h-3 w-3 text-[#34F5B0]" aria-hidden="true" />
+                    Exact kobo match
+                  </span>
                 </div>
               </div>
 
@@ -400,7 +408,7 @@ export function BuyerDealClient({
                       type="button"
                       onClick={handleConfirmTerms}
                       disabled={busyAction !== null}
-                      className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[var(--accent)] px-4 text-sm font-bold text-white shadow-[0_10px_20px_-8px_rgba(15,118,110,0.6)] transition-all hover:bg-[var(--accent-hover)] active:scale-[0.985] disabled:opacity-60"
+                      className="btn-primary inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl px-4 text-sm font-bold text-white disabled:opacity-60"
                     >
                       {busyAction === "terms" ? (
                         <>

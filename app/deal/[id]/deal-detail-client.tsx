@@ -573,7 +573,7 @@ export function DealDetailClient({
                 <button
                   type="submit"
                   disabled={verifying}
-                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[var(--accent)] px-4 text-sm font-bold text-white shadow-[0_10px_20px_-8px_rgba(15,118,110,0.6)] transition-all hover:bg-[var(--accent-hover)] active:scale-[0.985] disabled:opacity-60"
+                  className="btn-primary inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl px-4 text-sm font-bold text-white disabled:opacity-60"
                 >
                   {verifying ? (
                     <>

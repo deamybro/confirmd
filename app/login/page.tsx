@@ -1,10 +1,5 @@
-import {
-  AlertTriangle,
-  CheckCircle2,
-  Lock,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+import { AlertTriangle, CheckCircle2, Lock, Sparkles } from "lucide-react";
+import { ConfirmdLogo } from "@/components/brand-logo";
 import { isSupabaseConfigured } from "@/lib/env";
 import { sanitizeNextPath } from "@/lib/security/redirect";
 import { LoginForm } from "./login-form";
@@ -32,12 +27,13 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
         {/* Left: Obsidian-Emerald Proof Showcase */}
         <section className="hero-obsidian relative flex flex-col justify-between overflow-hidden rounded-3xl p-6 text-white sm:p-8 lg:col-span-6">
           <div>
-            <div className="glass-pill inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold text-emerald-100">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
-              Confirmd · Proof layer for Nigerian sellers
-            </div>
+            <ConfirmdLogo
+              dark
+              size="lg"
+              sublabel="Proof layer for Nigerian sellers"
+            />
 
-            <h1 className="mt-5 text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-4xl">
+            <h1 className="mt-7 text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] text-white sm:text-4xl">
               Catch fake alerts before goods leave your hand.
             </h1>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-emerald-100/80">

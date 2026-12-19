@@ -606,7 +606,7 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-white px-5 text-sm font-bold text-[#072221] shadow-md transition-all hover:bg-emerald-50 active:scale-[0.985] disabled:opacity-60"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#10E59B] px-5 text-sm font-bold text-[#0A1222] shadow-md transition-all hover:bg-[#34F5B0] active:scale-[0.985] disabled:opacity-60"
             >
               {saving ? (
                 <>

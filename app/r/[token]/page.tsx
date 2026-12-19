@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { AlertTriangle, CheckCircle2, Lock, ShieldCheck } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Lock } from "lucide-react";
+import { ConfirmdLogo } from "@/components/brand-logo";
 import { ChainBadge } from "@/components/chain-badge";
 import { formatNaira, formatShortDateTime } from "@/lib/format";
 import { isSupabaseConfigured } from "@/lib/env";
@@ -79,12 +80,7 @@ export default async function ReceiptPage({ params }: PageProps) {
   return (
     <main className="mx-auto min-h-dvh w-full max-w-xl px-4 py-6 sm:py-10">
       <div className="no-print mb-4 flex items-center justify-between gap-2">
-        <div className="inline-flex items-center gap-2 text-sm font-bold tracking-tight text-slate-900">
-          <div className="hero-obsidian flex h-8 w-8 items-center justify-center rounded-lg text-emerald-300">
-            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-          </div>
-          Confirmd Receipt
-        </div>
+        <ConfirmdLogo size="sm" sublabel="Official verification receipt" />
         <PrintReceiptButton />
       </div>
 

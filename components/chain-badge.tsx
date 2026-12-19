@@ -11,8 +11,8 @@ export function ChainBadge({
   if (check.valid) {
     const cls =
       variant === "dark"
-        ? "border-emerald-300/35 bg-emerald-400/15 text-emerald-100 backdrop-blur"
-        : "border-emerald-200 bg-emerald-50 text-emerald-800";
+        ? "border-[#10E59B]/35 bg-[#10E59B]/15 text-[#9FFBD7] backdrop-blur"
+        : "border-emerald-200/90 bg-emerald-50 text-emerald-800";
     return (
       <span
         className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold tracking-tight whitespace-nowrap ${cls}`}
