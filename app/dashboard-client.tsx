@@ -51,11 +51,11 @@ function accentStripeClass(status: DealStatus): string {
       return "bg-amber-400";
     case "PAYMENT_VERIFIED":
     case "DELIVERED":
-      return "bg-emerald-500";
+      return "bg-[#10E59B]";
     case "DISPATCHED":
-      return "bg-teal-500";
+      return "bg-sky-400";
     default:
-      return "bg-slate-200";
+      return "bg-white/20";
   }
 }
 
@@ -98,8 +98,7 @@ export function DashboardClient({
 
   return (
     <div className="space-y-6">
-      {/* Dark Emerald Command Hero Card */}
-      <section className="hero-obsidian overflow-hidden rounded-3xl p-5 text-white sm:p-7">
+      <section className="hero-obsidian overflow-hidden rounded-3xl border border-white/10 p-5 text-white sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#34F5B0]">
@@ -113,7 +112,7 @@ export function DashboardClient({
 
           <Link
             href="/new"
-            className="inline-flex h-11 items-center gap-1.5 rounded-2xl bg-[#10E59B] px-4 text-sm font-bold text-[#0A1222] shadow-md transition-all hover:bg-[#34F5B0] active:scale-[0.98]"
+            className="btn-primary inline-flex h-11 items-center gap-1.5 rounded-2xl px-4 text-sm font-bold"
           >
             <Plus className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
             New deal
@@ -121,23 +120,23 @@ export function DashboardClient({
         </div>
 
         <div className="mt-6 grid grid-cols-3 gap-2.5 sm:gap-3">
-          <div className="rounded-2xl bg-white/8 px-3 py-2.5 ring-1 ring-white/12">
-            <p className="text-[11px] font-medium text-emerald-100/70">Unpaid</p>
-            <p className="mt-0.5 text-base font-bold text-amber-200 tabular-nums sm:text-lg">
+          <div className="rounded-2xl bg-white/6 px-3 py-2.5 ring-1 ring-white/10">
+            <p className="text-[11px] font-medium text-slate-300/75">Unpaid</p>
+            <p className="mt-0.5 text-base font-bold text-amber-300 tabular-nums sm:text-lg">
               {formatNairaCompact(unpaidTotalKobo)}
             </p>
           </div>
-          <div className="rounded-2xl bg-white/8 px-3 py-2.5 ring-1 ring-white/12">
-            <p className="text-[11px] font-medium text-emerald-100/70">Active</p>
+          <div className="rounded-2xl bg-white/6 px-3 py-2.5 ring-1 ring-white/10">
+            <p className="text-[11px] font-medium text-slate-300/75">Active</p>
             <p className="mt-0.5 text-base font-bold text-white tabular-nums sm:text-lg">
               {activeDeals.length}
             </p>
           </div>
-          <div className="rounded-2xl bg-white/8 px-3 py-2.5 ring-1 ring-white/12">
-            <p className="text-[11px] font-medium text-emerald-100/70">Flagged</p>
+          <div className="rounded-2xl bg-white/6 px-3 py-2.5 ring-1 ring-white/10">
+            <p className="text-[11px] font-medium text-slate-300/75">Flagged</p>
             <p
               className={`mt-0.5 text-base font-bold tabular-nums sm:text-lg ${
-                suspiciousCount > 0 ? "text-red-300" : "text-emerald-200"
+                suspiciousCount > 0 ? "text-rose-300" : "text-[#34F5B0]"
               }`}
             >
               {suspiciousCount}
@@ -147,11 +146,11 @@ export function DashboardClient({
 
         {combinedKobo > 0 ? (
           <div className="mt-5">
-            <div className="mb-1.5 flex items-center justify-between text-[11px] font-medium text-emerald-100/75">
+            <div className="mb-1.5 flex items-center justify-between text-[11px] font-medium text-slate-300/80">
               <span>Verified share of deal value</span>
               <span className="tabular-nums">{verifiedPct}%</span>
             </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-white/12">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
               <div
                 className="h-full rounded-full bg-gradient-to-r from-[#10B981] to-[#34F5B0] transition-all"
                 style={{ width: `${verifiedPct}%` }}
@@ -161,12 +160,11 @@ export function DashboardClient({
         ) : null}
       </section>
 
-      {/* Segmented tab track */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div
           role="tablist"
           aria-label="Deal status filter"
-          className="inline-flex h-11 items-center rounded-2xl border border-[var(--border)] bg-white p-1 shadow-xs"
+          className="inline-flex h-11 items-center rounded-2xl border border-white/10 bg-[#0d1626] p-1"
         >
           {(
             [
@@ -185,8 +183,8 @@ export function DashboardClient({
                 onClick={() => setTab(item.key)}
                 className={`h-9 rounded-xl px-3.5 text-xs font-semibold transition-all ${
                   active
-                    ? "bg-slate-900 text-white shadow-xs"
-                    : "text-[var(--text-muted)] hover:text-slate-900"
+                    ? "bg-[#10E59B] text-[#06131c] shadow-sm"
+                    : "text-slate-300 hover:bg-white/6 hover:text-white"
                 }`}
               >
                 {item.label}
@@ -196,13 +194,12 @@ export function DashboardClient({
         </div>
       </div>
 
-      {/* Deal cards */}
       {visibleDeals.length === 0 ? (
         <section className="card-elevated flex flex-col items-center justify-center rounded-3xl px-4 py-14 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/6 text-slate-400">
             <ReceiptText className="h-6 w-6" aria-hidden="true" />
           </div>
-          <p className="mt-3 text-sm font-bold text-slate-900">
+          <p className="mt-3 text-sm font-bold text-white">
             {tab === "unpaid"
               ? "No unpaid deals right now"
               : tab === "completed"
@@ -216,7 +213,7 @@ export function DashboardClient({
           {tab === "active" ? (
             <Link
               href="/new"
-              className="mt-5 inline-flex h-11 items-center gap-1.5 rounded-2xl bg-[var(--accent)] px-5 text-sm font-bold text-white shadow-sm hover:bg-[var(--accent-hover)]"
+              className="btn-primary mt-5 inline-flex h-11 items-center gap-1.5 rounded-2xl px-5 text-sm font-bold"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               Create deal
@@ -242,7 +239,7 @@ export function DashboardClient({
                 />
                 <div className="p-4 pl-5 sm:p-5 sm:pl-6">
                   <div className="flex items-center gap-3.5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-xs font-bold text-slate-700">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#14223a] text-xs font-bold text-[#34F5B0]">
                       {initialsFor(deal.buyer_name)}
                     </div>
 
@@ -252,19 +249,19 @@ export function DashboardClient({
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex min-w-0 flex-wrap items-center gap-2">
-                          <p className="truncate text-sm font-bold text-slate-950">
+                          <p className="truncate text-sm font-bold text-white">
                             {deal.buyer_name || "Customer"}
                           </p>
                           <StatusBadge status={deal.status} />
                         </div>
-                        <p className="text-lg font-extrabold tracking-tight text-slate-950 tabular-nums">
+                        <p className="text-lg font-extrabold tracking-tight text-white tabular-nums">
                           {formatNairaCompact(deal.total_kobo)}
                         </p>
                       </div>
                       <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--text-muted)]">
                         {deal.delivery_location ? (
                           <span className="inline-flex items-center gap-1">
-                            <MapPin className="h-3 w-3 text-slate-400" aria-hidden="true" />
+                            <MapPin className="h-3 w-3 text-[#34F5B0]/70" aria-hidden="true" />
                             {deal.delivery_location}
                           </span>
                         ) : null}
@@ -277,7 +274,7 @@ export function DashboardClient({
                     <Link
                       href={`/deal/${deal.id}`}
                       aria-label="Open deal"
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-800"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-slate-400 hover:bg-white/8 hover:text-white"
                     >
                       <ChevronRight className="h-5 w-5" aria-hidden="true" />
                     </Link>
@@ -289,7 +286,7 @@ export function DashboardClient({
                         href={reminderUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 sm:w-auto"
+                        className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-xl border border-[#10E59B]/30 bg-[#10E59B]/12 px-3.5 text-xs font-semibold text-[#9FFBD7] transition-colors hover:bg-[#10E59B]/20 sm:w-auto"
                       >
                         <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                         Send WhatsApp reminder

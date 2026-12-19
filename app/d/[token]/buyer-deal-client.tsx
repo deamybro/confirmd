@@ -196,17 +196,18 @@ export function BuyerDealClient({
   );
 
   return (
-    <div className="min-h-dvh pb-10">
-      {/* Slim trusted brand bar */}
-      <header className="sticky top-0 z-20 border-b border-[var(--border)] bg-white/85 backdrop-blur-md">
+    <div className="min-h-dvh pb-12">
+      {/* Frosted dark brand bar */}
+      <header className="sticky top-0 z-20 border-b border-[var(--border)] bg-[#060b14]/82 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between gap-3 px-4 sm:px-6">
           <ConfirmdLogo
+            dark
             size="sm"
             sublabel="Verified deal link · No login needed"
           />
           <div className="flex items-center gap-2">
-            <span className="hidden rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1 font-mono text-[10px] font-medium text-slate-600 sm:inline-flex">
-              <Lock className="mr-1 h-3 w-3 text-slate-400" aria-hidden="true" />
+            <span className="hidden rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[10px] font-medium text-slate-300 sm:inline-flex">
+              <Lock className="mr-1 h-3 w-3 text-[#34F5B0]" aria-hidden="true" />
               {token.slice(0, 8)}
             </span>
             <ChainBadge check={chainCheck} />
@@ -216,18 +217,17 @@ export function BuyerDealClient({
 
       <main className="mx-auto w-full max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
-          {/* LEFT: Deep emerald-obsidian hero order card */}
+          {/* LEFT: Deep Midnight hero order card */}
           <div className="space-y-4 lg:col-span-7">
             <section className="card-elevated overflow-hidden rounded-3xl">
-              {/* Hero band */}
               <div className="hero-obsidian px-5 py-6 text-white sm:px-7 sm:py-7">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/12 text-sm font-bold tracking-tight text-emerald-200 ring-1 ring-white/20">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-sm font-bold tracking-tight text-[#34F5B0] ring-1 ring-white/18">
                       {sellerInitials(sellerName)}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-medium text-emerald-100/80">
+                      <p className="text-xs font-medium text-slate-300/80">
                         Order with
                       </p>
                       <p className="truncate text-base font-bold tracking-tight text-white">
@@ -235,7 +235,7 @@ export function BuyerDealClient({
                       </p>
                     </div>
                   </div>
-                  <StatusBadge status={status} variant="dark" />
+                  <StatusBadge status={status} />
                 </div>
 
                 <div className="mt-6">
@@ -244,7 +244,7 @@ export function BuyerDealClient({
                       Hi {initialDeal.buyer_name.trim()}, please review your order
                     </p>
                   ) : null}
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#34F5B0]/90">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#34F5B0]">
                     Total due
                   </p>
                   <p className="mt-1 text-4xl font-extrabold tracking-[-0.03em] text-white tabular-nums sm:text-[44px]">
@@ -252,8 +252,8 @@ export function BuyerDealClient({
                   </p>
                 </div>
 
-                <div className="mt-6 rounded-2xl bg-white/7 px-3.5 py-3.5 ring-1 ring-white/12">
-                  <DealStepper status={status} variant="dark" />
+                <div className="mt-6 rounded-2xl bg-white/6 px-3.5 py-3.5 ring-1 ring-white/10">
+                  <DealStepper status={status} />
                 </div>
 
                 <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-medium text-slate-200/85">
@@ -268,71 +268,71 @@ export function BuyerDealClient({
                 </div>
               </div>
 
-              {/* Clean itemized breakdown */}
+              {/* Dark recessed itemized breakdown */}
               <div className="p-5 sm:p-6">
                 <div className="mb-3 flex items-center justify-between">
-                  <h1 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <h1 className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                     Order summary
                   </h1>
-                  <span className="text-xs font-medium text-slate-500 tabular-nums">
+                  <span className="text-xs font-medium text-[var(--text-muted)] tabular-nums">
                     {initialDeal.items.length}{" "}
                     {initialDeal.items.length === 1 ? "item" : "items"}
                   </span>
                 </div>
 
-                <div className="divide-y divide-[var(--border)] overflow-hidden rounded-2xl border border-[var(--border)] bg-slate-50/60">
+                <div className="divide-y divide-white/8 overflow-hidden rounded-2xl border border-white/10 bg-[#121e33]/75">
                   {initialDeal.items.map((item, idx) => (
                     <div
                       key={`${item.name}-${idx}`}
-                      className="flex items-center justify-between gap-3 px-4 py-3 text-sm"
+                      className="flex items-center justify-between gap-3 px-4 py-3.5 text-sm"
                     >
                       <div className="min-w-0">
-                        <p className="truncate font-semibold text-slate-900">
+                        <p className="truncate font-semibold text-white">
                           {item.name}
                         </p>
                         <p className="text-xs text-[var(--text-muted)] tabular-nums">
                           {item.qty} × {formatNaira(item.unit_price_kobo)}
                         </p>
                       </div>
-                      <p className="shrink-0 font-semibold text-slate-950 tabular-nums">
+                      <p className="shrink-0 font-semibold text-slate-100 tabular-nums">
                         {formatNaira(item.qty * item.unit_price_kobo)}
                       </p>
                     </div>
                   ))}
-                  <div className="flex items-center justify-between bg-white px-4 py-2.5 text-xs text-[var(--text-muted)]">
+                  <div className="flex items-center justify-between bg-[#0f1a2d]/90 px-4 py-2.5 text-xs text-[var(--text-muted)]">
                     <span>Subtotal</span>
-                    <span className="font-medium text-slate-700 tabular-nums">
+                    <span className="font-medium text-slate-200 tabular-nums">
                       {formatNaira(subtotalKobo)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between bg-white px-4 py-2.5 text-xs text-[var(--text-muted)]">
+                  <div className="flex items-center justify-between bg-[#0f1a2d]/90 px-4 py-2.5 text-xs text-[var(--text-muted)]">
                     <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                      <MapPin className="h-3.5 w-3.5 text-[#34F5B0]/80" aria-hidden="true" />
                       Delivery
                       {initialDeal.delivery_location
                         ? ` · ${initialDeal.delivery_location}`
                         : ""}
                     </span>
-                    <span className="font-medium text-slate-700 tabular-nums">
+                    <span className="font-medium text-slate-200 tabular-nums">
                       {formatNaira(initialDeal.delivery_fee_kobo)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between bg-slate-100/80 px-4 py-3 text-sm font-bold text-slate-950">
+                  <div className="flex items-center justify-between bg-[#152542] px-4 py-3.5 text-sm font-bold text-white">
                     <span>Total amount</span>
-                    <span className="tabular-nums">
+                    <span className="text-[#34F5B0] tabular-nums">
                       {formatNaira(initialDeal.total_kobo)}
                     </span>
                   </div>
                 </div>
 
                 {initialDeal.notes ? (
-                  <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[var(--border)] bg-slate-50 px-3.5 py-3 text-xs text-slate-700">
+                  <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-white/8 bg-[#121e33]/75 px-3.5 py-3 text-xs text-slate-300">
                     <StickyNote
                       className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400"
                       aria-hidden="true"
                     />
                     <div>
-                      <span className="font-semibold text-slate-900">Notes: </span>
+                      <span className="font-semibold text-white">Notes: </span>
                       {initialDeal.notes}
                     </div>
                   </div>
@@ -341,11 +341,10 @@ export function BuyerDealClient({
             </section>
           </div>
 
-          {/* RIGHT: Sticky Action + Hash-Chained Timeline Rail */}
+          {/* RIGHT: Sticky Action + Timeline Rail */}
           <div className="space-y-4 lg:sticky lg:top-20 lg:col-span-5">
-            {/* Next step action card */}
             <section className="card-elevated rounded-3xl p-5">
-              <h2 className="text-sm font-bold tracking-tight text-slate-950">
+              <h2 className="text-sm font-bold tracking-tight text-white">
                 {status === "DEAL_CREATED"
                   ? "Step 1 · Confirm order terms"
                   : canUploadScreenshot
@@ -360,9 +359,9 @@ export function BuyerDealClient({
               </h2>
 
               {status === "PAYMENT_SUSPICIOUS" ? (
-                <div className="mt-3 flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50/80 p-3 text-xs leading-relaxed text-red-900">
+                <div className="mt-3 flex items-start gap-2.5 rounded-2xl border border-rose-400/30 bg-rose-500/14 p-3 text-xs leading-relaxed text-rose-100">
                   <AlertTriangle
-                    className="mt-0.5 h-4 w-4 shrink-0 text-red-600"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-rose-300"
                     aria-hidden="true"
                   />
                   <p>
@@ -377,18 +376,18 @@ export function BuyerDealClient({
                   role={feedback.tone === "error" ? "alert" : "status"}
                   className={`mt-3 flex items-start gap-2 rounded-2xl border p-3 text-xs leading-relaxed ${
                     feedback.tone === "ok"
-                      ? "border-emerald-200 bg-emerald-50 text-emerald-900"
-                      : "border-red-200 bg-red-50 text-red-800"
+                      ? "border-[#10E59B]/30 bg-[#10E59B]/12 text-[#9FFBD7]"
+                      : "border-rose-400/30 bg-rose-500/14 text-rose-100"
                   }`}
                 >
                   {feedback.tone === "ok" ? (
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#34F5B0]"
                       aria-hidden="true"
                     />
                   ) : (
                     <ShieldAlert
-                      className="mt-0.5 h-4 w-4 shrink-0 text-red-700"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-rose-300"
                       aria-hidden="true"
                     />
                   )}
@@ -400,15 +399,14 @@ export function BuyerDealClient({
                 {status === "DEAL_CREATED" ? (
                   <>
                     <p className="text-xs leading-relaxed text-[var(--text-muted)]">
-                      Review the items, delivery fee, and total on the left.
-                      Tap below to lock in these terms before sending your
-                      transfer.
+                      Review the items, delivery fee, and total. Tap below to
+                      lock in these terms before sending your transfer.
                     </p>
                     <button
                       type="button"
                       onClick={handleConfirmTerms}
                       disabled={busyAction !== null}
-                      className="btn-primary inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl px-4 text-sm font-bold text-white disabled:opacity-60"
+                      className="btn-primary inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl px-4 text-sm font-bold disabled:opacity-60"
                     >
                       {busyAction === "terms" ? (
                         <>
@@ -429,18 +427,18 @@ export function BuyerDealClient({
                   <div className="space-y-2.5">
                     <label
                       htmlFor="buyer-screenshot"
-                      className={`group flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-teal-600/35 bg-gradient-to-b from-teal-50/70 to-white px-4 py-6 text-center transition-all hover:border-[var(--accent)] hover:from-teal-50 ${
+                      className={`group flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#10E59B]/35 bg-[#10E59B]/6 px-4 py-6 text-center transition-all hover:border-[#10E59B]/65 hover:bg-[#10E59B]/10 ${
                         busyAction !== null ? "pointer-events-none opacity-60" : ""
                       }`}
                     >
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent)] text-white shadow-md shadow-teal-900/20 transition-transform group-hover:-translate-y-0.5">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#10E59B] text-[#06131c] shadow-lg shadow-[#10E59B]/25 transition-transform group-hover:-translate-y-0.5">
                         {busyAction === "upload" ? (
                           <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
                         ) : (
                           <UploadCloud className="h-5 w-5" aria-hidden="true" />
                         )}
                       </div>
-                      <span className="text-sm font-bold text-slate-900">
+                      <span className="text-sm font-bold text-white">
                         {busyAction === "upload"
                           ? "Uploading screenshot…"
                           : status === "PAYMENT_REPORTED" ||
@@ -468,7 +466,7 @@ export function BuyerDealClient({
                     type="button"
                     onClick={handleConfirmDelivered}
                     disabled={busyAction !== null}
-                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-emerald-700 px-4 text-sm font-bold text-white shadow-[0_10px_20px_-8px_rgba(4,120,87,0.55)] transition-all hover:bg-emerald-800 active:scale-[0.985] disabled:opacity-60"
+                    className="btn-primary inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl px-4 text-sm font-bold disabled:opacity-60"
                   >
                     {busyAction === "deliver" ? (
                       <>
@@ -487,30 +485,30 @@ export function BuyerDealClient({
                 {receiptToken ? (
                   <Link
                     href={`/r/${receiptToken}`}
-                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-[var(--border-strong)] bg-white px-4 text-sm font-semibold text-slate-900 shadow-xs transition-all hover:bg-slate-50 active:scale-[0.985]"
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-white/14 bg-white/6 px-4 text-sm font-semibold text-white transition-all hover:bg-white/10 active:scale-[0.985]"
                   >
-                    <FileText className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                    <FileText className="h-4 w-4 text-[#34F5B0]" aria-hidden="true" />
                     View verified receipt
                   </Link>
                 ) : null}
               </div>
 
-              <div className="mt-4 flex items-start gap-2 rounded-xl bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-600">
+              <div className="mt-4 flex items-start gap-2 rounded-xl border border-white/8 bg-[#121e33]/75 px-3 py-2 text-[11px] leading-relaxed text-[var(--text-muted)]">
                 <ShieldCheck
-                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent)]"
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#34F5B0]"
                   aria-hidden="true"
                 />
                 <p>Nothing moves money here. {VERIFICATION_DISCLAIMER}</p>
               </div>
             </section>
 
-            {/* Timeline card */}
+            {/* Dark Timeline card */}
             <section className="card-elevated rounded-3xl p-5">
               <div className="mb-4 flex items-center justify-between gap-2">
-                <h2 className="text-sm font-bold tracking-tight text-slate-950">
+                <h2 className="text-sm font-bold tracking-tight text-white">
                   Order timeline
                 </h2>
-                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums">
+                <span className="rounded-full border border-white/10 bg-white/6 px-2 py-0.5 text-[11px] font-semibold text-slate-300 tabular-nums">
                   {events.length} {events.length === 1 ? "event" : "events"}
                 </span>
               </div>

@@ -24,8 +24,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-5xl items-center px-4 py-8 sm:px-6 sm:py-12">
       <div className="grid w-full grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
-        {/* Left: Obsidian-Emerald Proof Showcase */}
-        <section className="hero-obsidian relative flex flex-col justify-between overflow-hidden rounded-3xl p-6 text-white sm:p-8 lg:col-span-6">
+        <section className="hero-obsidian relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 p-6 text-white sm:p-8 lg:col-span-6">
           <div>
             <ConfirmdLogo
               dark
@@ -36,70 +35,68 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
             <h1 className="mt-7 text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] text-white sm:text-4xl">
               Catch fake alerts before goods leave your hand.
             </h1>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-emerald-100/80">
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-300/85">
               Paste a messy WhatsApp or Instagram chat, share a deal link, and
               match transfer screenshots against your real bank credit alert.
               Every step is hash-chained.
             </p>
           </div>
 
-          {/* Floating mini verdict showcase */}
           <div className="mt-7 space-y-2.5">
-            <div className="flex items-center justify-between gap-3 rounded-2xl border border-red-300/25 bg-slate-950/45 px-4 py-3 backdrop-blur">
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-rose-400/25 bg-[#060b14]/65 px-4 py-3 backdrop-blur">
               <div className="flex min-w-0 items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-500/25 text-red-200">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-500/22 text-rose-200">
                   <AlertTriangle className="h-4.5 w-4.5" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-bold text-red-100">
+                  <p className="truncate text-xs font-bold text-rose-100">
                     Suspicious · Mismatch detected
                   </p>
-                  <p className="truncate font-mono text-[10px] text-red-100/70">
+                  <p className="truncate font-mono text-[10px] text-rose-200/75">
                     Alert ₦2,500 ≠ Screenshot ₦25,000
                   </p>
                 </div>
               </div>
-              <span className="shrink-0 rounded-full bg-red-500/30 px-2 py-0.5 text-[10px] font-bold text-red-100">
+              <span className="shrink-0 rounded-full bg-rose-500/30 px-2 py-0.5 text-[10px] font-bold text-rose-100">
                 HOLD
               </span>
             </div>
 
-            <div className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-300/25 bg-slate-950/45 px-4 py-3 backdrop-blur">
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#10E59B]/28 bg-[#060b14]/65 px-4 py-3 backdrop-blur">
               <div className="flex min-w-0 items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/25 text-emerald-200">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#10E59B]/20 text-[#34F5B0]">
                   <CheckCircle2 className="h-4.5 w-4.5" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-bold text-emerald-100">
+                  <p className="truncate text-xs font-bold text-[#9FFBD7]">
                     Verified · Exact credit match
                   </p>
-                  <p className="truncate font-mono text-[10px] text-emerald-100/70">
+                  <p className="truncate font-mono text-[10px] text-[#9FFBD7]/75">
                     ₦25,000.00 · Ref matched
                   </p>
                 </div>
               </div>
-              <span className="shrink-0 rounded-full bg-emerald-400/25 px-2 py-0.5 text-[10px] font-bold text-emerald-100">
+              <span className="shrink-0 rounded-full bg-[#10E59B]/22 px-2 py-0.5 text-[10px] font-bold text-[#9FFBD7]">
                 SEALED
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2 text-[11px] font-medium text-emerald-100/70">
-              <span className="inline-flex items-center gap-1">
-                <Lock className="h-3 w-3 text-emerald-300" aria-hidden="true" />
+            <div className="flex flex-wrap items-center gap-4 pt-2 text-[11px] font-medium text-slate-300/75">
+              <span className="inline-flex items-center gap-1.5">
+                <Lock className="h-3 w-3 text-[#34F5B0]" aria-hidden="true" />
                 Buyers never log in
               </span>
-              <span className="inline-flex items-center gap-1">
-                <Sparkles className="h-3 w-3 text-emerald-300" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5">
+                <Sparkles className="h-3 w-3 text-[#34F5B0]" aria-hidden="true" />
                 Nothing moves money
               </span>
             </div>
           </div>
         </section>
 
-        {/* Right: Elevated Sign-In Card */}
         <section className="card-elevated flex flex-col justify-center rounded-3xl p-6 sm:p-9 lg:col-span-6">
           <div className="mb-6 space-y-1.5">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-950">
+            <h2 className="text-2xl font-bold tracking-tight text-white">
               Sign in to your seller desk
             </h2>
             <p className="text-sm text-[var(--text-muted)]">
@@ -109,14 +106,14 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           </div>
 
           {!supabaseReady || params.setup === "missing" ? (
-            <div className="mb-5 flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-sm text-amber-900">
+            <div className="mb-5 flex items-start gap-2.5 rounded-2xl border border-amber-400/30 bg-amber-400/10 p-3.5 text-sm text-amber-100">
               <AlertTriangle
-                className="mt-0.5 h-4 w-4 shrink-0 text-amber-600"
+                className="mt-0.5 h-4 w-4 shrink-0 text-amber-300"
                 aria-hidden="true"
               />
               <div className="min-w-0 flex-1 space-y-1">
                 <p className="font-semibold">Supabase setup required</p>
-                <p className="text-xs leading-relaxed text-amber-800">
+                <p className="text-xs leading-relaxed text-amber-200/85">
                   Copy <code className="font-mono break-all">.env.example</code> to{" "}
                   <code className="font-mono break-all">.env.local</code>, add your
                   project URL and keys, and apply the SQL migrations in{" "}
@@ -132,7 +129,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
             initialError={initialError}
           />
 
-          <p className="mt-6 border-t border-[var(--border)] pt-4 text-center text-xs leading-relaxed text-slate-500">
+          <p className="mt-6 border-t border-white/10 pt-4 text-center text-xs leading-relaxed text-[var(--text-muted)]">
             Risk signals, not a guarantee. Confirm funds in your bank app before
             releasing goods.
           </p>

@@ -250,14 +250,14 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
       <section className="card-elevated mx-auto max-w-xl overflow-hidden rounded-3xl">
         <div className="hero-obsidian px-6 py-7 text-white">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-400/20 text-emerald-200 ring-1 ring-emerald-300/35">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#10E59B]/20 text-[#34F5B0] ring-1 ring-[#10E59B]/35">
               <Check className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
               <h1 className="text-xl font-bold tracking-tight">
                 Deal link ready
               </h1>
-              <p className="text-sm text-emerald-100/80 tabular-nums">
+              <p className="text-sm text-slate-300 tabular-nums">
                 Total locked at {formatNaira(saved.totalKobo)}
               </p>
             </div>
@@ -266,19 +266,19 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
 
         <div className="space-y-4 p-6">
           <div className="space-y-2">
-            <label className="text-xs font-semibold text-slate-600">
+            <label className="text-xs font-semibold text-slate-300">
               Send this link to your buyer (no login needed)
             </label>
             <div className="flex items-center gap-2">
               <input
                 readOnly
                 value={saved.shareUrl}
-                className="h-11 min-w-0 flex-1 rounded-xl border border-[var(--border-strong)] bg-slate-50 px-3 font-mono text-xs text-slate-900"
+                className="input-dark h-11 min-w-0 flex-1 rounded-xl px-3 font-mono text-xs"
               />
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 text-sm font-bold text-white transition-all hover:bg-[var(--accent-hover)] active:scale-[0.98]"
+                className="btn-primary inline-flex h-11 shrink-0 items-center gap-1.5 rounded-xl px-4 text-sm font-bold"
               >
                 {copied ? (
                   <>
@@ -298,7 +298,7 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
           <div className="flex flex-col gap-2 pt-1 sm:flex-row">
             <Link
               href={`/deal/${saved.id}`}
-              className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-2xl bg-slate-950 px-4 text-sm font-bold text-white hover:bg-slate-800"
+              className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-white/14 bg-white/8 px-4 text-sm font-bold text-white hover:bg-white/14"
             >
               Open deal desk
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -316,7 +316,7 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
                 setAmbiguities([]);
                 setParseNotice(null);
               }}
-              className="inline-flex h-11 items-center justify-center rounded-2xl border border-[var(--border-strong)] bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              className="inline-flex h-11 items-center justify-center rounded-2xl border border-white/12 bg-transparent px-4 text-sm font-semibold text-slate-300 hover:bg-white/6 hover:text-white"
             >
               Create another
             </button>
@@ -329,7 +329,7 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-950">
+        <h1 className="text-2xl font-extrabold tracking-tight text-white">
           Create a deal link
         </h1>
         <p className="mt-1 text-sm text-[var(--text-muted)]">
@@ -339,23 +339,22 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
       </div>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
-        {/* LEFT: AI Chat Extraction Canvas */}
         <section className="card-elevated space-y-4 rounded-3xl p-5 lg:col-span-5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-900 text-emerald-300">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#10E59B]/14 text-[#34F5B0] ring-1 ring-[#10E59B]/25">
                 <MessageSquareText className="h-4 w-4" aria-hidden="true" />
               </div>
               <label
                 htmlFor="chat-paste"
-                className="text-sm font-bold text-slate-950"
+                className="text-sm font-bold text-white"
               >
                 Customer chat
               </label>
             </div>
             <Link
               href="/catalog"
-              className="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)] hover:bg-teal-100"
+              className="rounded-full border border-[#10E59B]/25 bg-[#10E59B]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#9FFBD7] hover:bg-[#10E59B]/18"
             >
               {catalogCount} catalog {catalogCount === 1 ? "item" : "items"}
             </Link>
@@ -367,7 +366,7 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
             value={chatText}
             onChange={(e) => setChatText(e.target.value)}
             placeholder='e.g. "boss how much for 2 powerbanks and delivery to Awka, abeg send total"'
-            className="w-full rounded-2xl border border-[var(--border-strong)] bg-slate-50/70 p-3.5 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-[var(--accent)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)]"
+            className="input-dark w-full rounded-2xl p-3.5 text-sm leading-relaxed"
           />
 
           <div className="flex flex-wrap items-center gap-2">
@@ -375,7 +374,7 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
               type="button"
               onClick={handleParseChat}
               disabled={parsing}
-              className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-2xl bg-slate-950 px-4 text-sm font-bold text-white transition-all hover:bg-slate-800 active:scale-[0.985] disabled:opacity-60"
+              className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-4 text-sm font-bold text-white transition-all hover:bg-white/16 active:scale-[0.985] disabled:opacity-60"
             >
               {parsing ? (
                 <>
@@ -384,7 +383,7 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
                 </>
               ) : (
                 <>
-                  <Sparkles className="h-4 w-4 text-emerald-300" aria-hidden="true" />
+                  <Sparkles className="h-4 w-4 text-[#34F5B0]" aria-hidden="true" />
                   Extract with AI
                 </>
               )}
@@ -392,7 +391,7 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
             <button
               type="button"
               onClick={() => setChatText(SAMPLE_CHAT)}
-              className="inline-flex h-11 items-center justify-center rounded-2xl border border-[var(--border-strong)] bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="inline-flex h-11 items-center justify-center rounded-2xl border border-white/12 bg-transparent px-3 text-xs font-semibold text-slate-300 hover:bg-white/6 hover:text-white"
             >
               Try sample
             </button>
@@ -404,18 +403,18 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
           </p>
 
           {parseNotice ? (
-            <p className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs text-slate-700">
+            <p className="rounded-xl border border-white/10 bg-[#14223a]/80 px-3 py-2.5 text-xs text-slate-200">
               {parseNotice}
             </p>
           ) : null}
 
           {ambiguities.length > 0 ? (
-            <div className="rounded-2xl border border-amber-200 bg-amber-50 p-3.5">
-              <p className="flex items-center gap-1.5 text-xs font-bold text-amber-900">
+            <div className="rounded-2xl border border-amber-400/30 bg-amber-400/10 p-3.5">
+              <p className="flex items-center gap-1.5 text-xs font-bold text-amber-200">
                 <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
                 Questions to confirm before saving
               </p>
-              <ul className="mt-1.5 space-y-1 text-xs text-amber-900">
+              <ul className="mt-1.5 space-y-1 text-xs text-amber-100/90">
                 {ambiguities.map((question, idx) => (
                   <li key={idx}>• {question}</li>
                 ))}
@@ -424,20 +423,19 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
           ) : null}
         </section>
 
-        {/* RIGHT: Sticky Editable Deal Card */}
         <form
           onSubmit={handleSaveDeal}
           className="card-elevated overflow-hidden rounded-3xl lg:sticky lg:top-20 lg:col-span-7"
         >
           <div className="space-y-4 p-5 sm:p-6">
-            <h2 className="text-sm font-bold text-slate-950">
+            <h2 className="text-sm font-bold text-white">
               Review & confirm deal terms
             </h2>
 
             <div className="space-y-1.5">
               <label
                 htmlFor="buyer-name"
-                className="text-xs font-semibold text-slate-700"
+                className="text-xs font-semibold text-slate-300"
               >
                 Buyer name (optional)
               </label>
@@ -447,19 +445,19 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
                 value={buyerName}
                 onChange={(e) => setBuyerName(e.target.value)}
                 placeholder="e.g. Chinedu Okafor"
-                className="h-11 w-full rounded-xl border border-[var(--border-strong)] px-3.5 text-sm focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)]"
+                className="input-dark h-11 w-full rounded-xl px-3.5 text-sm"
               />
             </div>
 
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-700">
+                <span className="text-xs font-semibold text-slate-300">
                   Items
                 </span>
                 <button
                   type="button"
                   onClick={() => setItems((prev) => [...prev, makeEmptyItem()])}
-                  className="inline-flex h-8 items-center gap-1 rounded-lg bg-teal-50 px-2.5 text-xs font-semibold text-[var(--accent)] hover:bg-teal-100"
+                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#10E59B]/25 bg-[#10E59B]/10 px-2.5 text-xs font-semibold text-[#9FFBD7] hover:bg-[#10E59B]/18"
                 >
                   <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                   Add item
@@ -469,7 +467,7 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
               {items.map((item, idx) => (
                 <div
                   key={item.id}
-                  className="grid grid-cols-12 gap-2 rounded-2xl border border-[var(--border)] bg-slate-50/70 p-2.5"
+                  className="grid grid-cols-12 gap-2 rounded-2xl border border-white/8 bg-[#121e33]/75 p-2.5"
                 >
                   <div className="col-span-12 sm:col-span-6">
                     <label className="sr-only" htmlFor={`item-name-${idx}`}>
@@ -482,7 +480,7 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
                       value={item.name}
                       onChange={(e) => updateItem(item.id, { name: e.target.value })}
                       placeholder="Item name"
-                      className="h-10 w-full rounded-xl border border-[var(--border-strong)] bg-white px-3 text-sm focus:border-[var(--accent)] focus:outline-none"
+                      className="input-dark h-10 w-full rounded-xl px-3 text-sm"
                     />
                   </div>
                   <div className="col-span-3 sm:col-span-2">
@@ -498,7 +496,7 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
                       value={item.qty}
                       onChange={(e) => updateItem(item.id, { qty: e.target.value })}
                       placeholder="Qty"
-                      className="h-10 w-full rounded-xl border border-[var(--border-strong)] bg-white px-2.5 text-sm tabular-nums focus:border-[var(--accent)] focus:outline-none"
+                      className="input-dark h-10 w-full rounded-xl px-2.5 text-sm tabular-nums"
                     />
                   </div>
                   <div className="col-span-7 sm:col-span-3">
@@ -515,7 +513,7 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
                         updateItem(item.id, { unitPriceNaira: e.target.value })
                       }
                       placeholder="₦ unit price"
-                      className="h-10 w-full rounded-xl border border-[var(--border-strong)] bg-white px-2.5 text-sm tabular-nums focus:border-[var(--accent)] focus:outline-none"
+                      className="input-dark h-10 w-full rounded-xl px-2.5 text-sm tabular-nums"
                     />
                   </div>
                   <div className="col-span-2 flex items-center justify-end sm:col-span-1">
@@ -524,7 +522,7 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
                       onClick={() => removeItem(item.id)}
                       disabled={items.length === 1}
                       aria-label="Remove item"
-                      className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 hover:bg-red-50 hover:text-red-600 disabled:opacity-30"
+                      className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 hover:bg-rose-500/18 hover:text-rose-300 disabled:opacity-30"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -537,7 +535,7 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
               <div className="space-y-1.5">
                 <label
                   htmlFor="delivery-fee"
-                  className="text-xs font-semibold text-slate-700"
+                  className="text-xs font-semibold text-slate-300"
                 >
                   Delivery fee (₦)
                 </label>
@@ -548,13 +546,13 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
                   value={deliveryFeeNaira}
                   onChange={(e) => setDeliveryFeeNaira(e.target.value)}
                   placeholder="0"
-                  className="h-11 w-full rounded-xl border border-[var(--border-strong)] px-3.5 text-sm tabular-nums focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)]"
+                  className="input-dark h-11 w-full rounded-xl px-3.5 text-sm tabular-nums"
                 />
               </div>
               <div className="space-y-1.5">
                 <label
                   htmlFor="delivery-location"
-                  className="text-xs font-semibold text-slate-700"
+                  className="text-xs font-semibold text-slate-300"
                 >
                   Delivery location
                 </label>
@@ -564,13 +562,13 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
                   value={deliveryLocation}
                   onChange={(e) => setDeliveryLocation(e.target.value)}
                   placeholder="e.g. Awka, Anambra"
-                  className="h-11 w-full rounded-xl border border-[var(--border-strong)] px-3.5 text-sm focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)]"
+                  className="input-dark h-11 w-full rounded-xl px-3.5 text-sm"
                 />
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="notes" className="text-xs font-semibold text-slate-700">
+              <label htmlFor="notes" className="text-xs font-semibold text-slate-300">
                 Notes (optional)
               </label>
               <textarea
@@ -579,24 +577,23 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Color, warranty, rider instructions…"
-                className="w-full rounded-xl border border-[var(--border-strong)] p-3 text-sm focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)]"
+                className="input-dark w-full rounded-xl p-3 text-sm"
               />
             </div>
 
             {error ? (
               <div
                 role="alert"
-                className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800"
+                className="rounded-xl border border-rose-400/30 bg-rose-500/15 p-3 text-sm text-rose-100"
               >
                 {error}
               </div>
             ) : null}
           </div>
 
-          {/* Dark emerald total + CTA bar */}
-          <div className="hero-obsidian flex flex-wrap items-center justify-between gap-4 px-5 py-4 text-white sm:px-6">
+          <div className="hero-obsidian flex flex-wrap items-center justify-between gap-4 border-t border-white/10 px-5 py-4 text-white sm:px-6">
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-wider text-emerald-100/75">
+              <p className="text-[11px] font-medium uppercase tracking-wider text-slate-300/75">
                 Deal total
               </p>
               <p className="text-2xl font-extrabold tracking-tight tabular-nums">
@@ -606,7 +603,7 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#10E59B] px-5 text-sm font-bold text-[#0A1222] shadow-md transition-all hover:bg-[#34F5B0] active:scale-[0.985] disabled:opacity-60"
+              className="btn-primary inline-flex h-12 items-center justify-center gap-2 rounded-2xl px-5 text-sm font-bold disabled:opacity-60"
             >
               {saving ? (
                 <>

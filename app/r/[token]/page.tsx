@@ -22,9 +22,9 @@ export default async function ReceiptPage({ params }: PageProps) {
   if (!isSupabaseConfigured()) {
     return (
       <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-4 py-10">
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
+        <div className="rounded-2xl border border-amber-400/30 bg-amber-400/10 p-5 text-sm text-amber-100">
           <div className="flex items-center gap-2 font-semibold">
-            <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+            <AlertTriangle className="h-4 w-4 text-amber-300" aria-hidden="true" />
             Service not configured
           </div>
         </div>
@@ -80,109 +80,109 @@ export default async function ReceiptPage({ params }: PageProps) {
   return (
     <main className="mx-auto min-h-dvh w-full max-w-xl px-4 py-6 sm:py-10">
       <div className="no-print mb-4 flex items-center justify-between gap-2">
-        <ConfirmdLogo size="sm" sublabel="Official verification receipt" />
+        <ConfirmdLogo dark size="sm" sublabel="Official verification receipt" />
         <PrintReceiptButton />
       </div>
 
       <article className="print-sheet card-elevated overflow-hidden rounded-3xl">
-        {/* Official deep-emerald receipt masthead */}
         <header className="hero-obsidian px-6 py-7 text-white sm:px-8">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <div className="glass-pill inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-200">
-                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <div className="glass-pill inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#9FFBD7]">
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#34F5B0]" aria-hidden="true" />
                 Verified Payment Receipt
               </div>
               <h1 className="mt-3 text-2xl font-bold tracking-tight text-white">
                 {profile?.business_name || "Confirmd Seller"}
               </h1>
-              <p className="mt-1 text-xs text-emerald-100/75 tabular-nums">
+              <p className="mt-1 text-xs text-slate-300/80 tabular-nums">
                 Issued {formatShortDateTime(receipt.created_at)}
               </p>
             </div>
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-400/20 text-emerald-200 ring-1 ring-emerald-300/35">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#10E59B]/18 text-[#34F5B0] ring-1 ring-[#10E59B]/35">
               <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
             </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-end justify-between gap-3 border-t border-white/15 pt-5">
+          <div className="mt-6 flex flex-wrap items-end justify-between gap-3 border-t border-white/12 pt-5">
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-wider text-emerald-100/70">
+              <p className="text-[11px] font-medium uppercase tracking-wider text-slate-300/75">
                 Total verified
               </p>
               <p className="mt-0.5 text-3xl font-extrabold tracking-tight text-white tabular-nums sm:text-4xl">
                 {formatNaira(deal.total_kobo)}
               </p>
             </div>
-            <ChainBadge check={chainCheck} variant="dark" />
+            <ChainBadge check={chainCheck} />
           </div>
         </header>
 
         <div className="p-6 sm:p-8">
-          {/* Structured 2x2 receipt metadata grid */}
-          <dl className="grid grid-cols-2 gap-3 rounded-2xl border border-[var(--border)] bg-slate-50/70 p-4 text-xs">
+          <dl className="print-light grid grid-cols-2 gap-3 rounded-2xl border border-white/10 bg-[#121e33]/75 p-4 text-xs">
             <div>
               <dt className="font-medium text-[var(--text-muted)]">Buyer</dt>
-              <dd className="mt-0.5 font-semibold text-slate-900">
+              <dd className="mt-0.5 font-semibold text-white print:text-slate-900">
                 {deal.buyer_name || "Customer"}
               </dd>
             </div>
             <div>
               <dt className="font-medium text-[var(--text-muted)]">Delivery</dt>
-              <dd className="mt-0.5 font-semibold text-slate-900">
+              <dd className="mt-0.5 font-semibold text-white print:text-slate-900">
                 {deal.delivery_location || "—"}
               </dd>
             </div>
             <div>
               <dt className="font-medium text-[var(--text-muted)]">Receipt ID</dt>
-              <dd className="mt-0.5 font-mono text-[11px] font-medium text-slate-800">
+              <dd className="mt-0.5 font-mono text-[11px] font-medium text-slate-200 print:text-slate-800">
                 {receipt.public_token.slice(0, 12)}…
               </dd>
             </div>
             <div>
               <dt className="font-medium text-[var(--text-muted)]">Events logged</dt>
-              <dd className="mt-0.5 font-semibold text-slate-900 tabular-nums">
+              <dd className="mt-0.5 font-semibold text-white print:text-slate-900 tabular-nums">
                 {events?.length ?? 0} sealed records
               </dd>
             </div>
           </dl>
 
-          {/* Line items */}
-          <div className="mt-5 overflow-hidden divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)]">
+          <div className="print-light mt-5 divide-y divide-white/8 overflow-hidden rounded-2xl border border-white/10 bg-[#121e33]/75">
             {deal.items.map((item, idx) => (
               <div
                 key={`${item.name}-${idx}`}
-                className="flex items-center justify-between gap-3 px-4 py-3 text-sm"
+                className="flex items-center justify-between gap-3 px-4 py-3.5 text-sm"
               >
                 <div className="min-w-0">
-                  <p className="font-semibold text-slate-900">{item.name}</p>
+                  <p className="font-semibold text-white print:text-slate-900">
+                    {item.name}
+                  </p>
                   <p className="text-xs text-[var(--text-muted)] tabular-nums">
                     {item.qty} × {formatNaira(item.unit_price_kobo)}
                   </p>
                 </div>
-                <p className="shrink-0 font-semibold text-slate-950 tabular-nums">
+                <p className="shrink-0 font-semibold text-slate-100 print:text-slate-950 tabular-nums">
                   {formatNaira(item.qty * item.unit_price_kobo)}
                 </p>
               </div>
             ))}
-            <div className="flex items-center justify-between bg-slate-50/70 px-4 py-2.5 text-xs text-[var(--text-muted)]">
+            <div className="print-light flex items-center justify-between bg-[#0f1a2d]/90 px-4 py-2.5 text-xs text-[var(--text-muted)]">
               <span>Delivery fee</span>
-              <span className="font-medium text-slate-700 tabular-nums">
+              <span className="font-medium text-slate-200 print:text-slate-700 tabular-nums">
                 {formatNaira(deal.delivery_fee_kobo)}
               </span>
             </div>
-            <div className="flex items-center justify-between bg-slate-100/90 px-4 py-3.5 text-base font-bold text-slate-950">
+            <div className="print-light flex items-center justify-between bg-[#152542] px-4 py-3.5 text-base font-bold text-white print:text-slate-950">
               <span>Total verified</span>
-              <span className="tabular-nums">{formatNaira(deal.total_kobo)}</span>
+              <span className="text-[#34F5B0] print:text-slate-950 tabular-nums">
+                {formatNaira(deal.total_kobo)}
+              </span>
             </div>
           </div>
 
-          {/* Perforated tear divider */}
-          <div className="my-5 border-t border-dashed border-slate-300" />
+          <div className="my-5 border-t border-dashed border-white/15 print:border-slate-300" />
 
           {latestHash ? (
-            <div className="rounded-2xl border border-slate-200 bg-slate-950 px-4 py-3.5 text-slate-100">
-              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+            <div className="rounded-2xl border border-white/10 bg-[#050912] px-4 py-3.5 text-slate-100">
+              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#34F5B0]">
                 <Lock className="h-3 w-3" aria-hidden="true" />
                 Ledger Chain Head · SHA-256
               </div>
@@ -192,7 +192,7 @@ export default async function ReceiptPage({ params }: PageProps) {
             </div>
           ) : null}
 
-          <p className="mt-5 text-[11px] leading-relaxed text-slate-500">
+          <p className="mt-5 text-[11px] leading-relaxed text-[var(--text-muted)]">
             {VERIFICATION_DISCLAIMER}
           </p>
         </div>

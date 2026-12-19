@@ -76,10 +76,7 @@ export function LoginForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-4" noValidate>
       <div className="space-y-1.5">
-        <label
-          htmlFor="email"
-          className="block text-sm font-medium text-slate-900"
-        >
+        <label htmlFor="email" className="block text-sm font-semibold text-slate-200">
           Seller email
         </label>
         <div className="relative">
@@ -104,7 +101,7 @@ export function LoginForm({
             }}
             placeholder="you@shopname.ng"
             disabled={status === "sending" || status === "sent" || !supabaseReady}
-            className="h-12 w-full rounded-xl border border-[var(--border-strong)] bg-white pl-10 pr-3.5 text-base text-slate-900 placeholder:text-slate-400 transition-colors focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)] disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500"
+            className="input-dark h-12 w-full rounded-2xl pl-10 pr-3.5 text-base transition-colors disabled:cursor-not-allowed disabled:opacity-50"
           />
         </div>
       </div>
@@ -112,10 +109,10 @@ export function LoginForm({
       {status === "sent" && message ? (
         <div
           role="status"
-          className="flex items-start gap-2.5 rounded-xl border border-teal-200 bg-teal-50 p-3.5 text-sm text-teal-900"
+          className="flex items-start gap-2.5 rounded-2xl border border-[#10E59B]/30 bg-[#10E59B]/12 p-3.5 text-sm text-[#9FFBD7]"
         >
           <CheckCircle2
-            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]"
+            className="mt-0.5 h-4 w-4 shrink-0 text-[#34F5B0]"
             aria-hidden="true"
           />
           <p>{message}</p>
@@ -125,7 +122,7 @@ export function LoginForm({
       {status === "error" && message ? (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm text-red-800"
+          className="rounded-2xl border border-rose-400/30 bg-rose-500/15 p-3.5 text-sm text-rose-100"
         >
           {message}
         </div>
@@ -134,7 +131,7 @@ export function LoginForm({
       <button
         type="submit"
         disabled={status === "sending" || status === "sent" || !supabaseReady}
-        className="btn-primary flex h-12 w-full items-center justify-center gap-2 rounded-2xl px-4 text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-55"
+        className="btn-primary flex h-12 w-full items-center justify-center gap-2 rounded-2xl px-4 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d1626] disabled:cursor-not-allowed disabled:opacity-50"
       >
         {status === "sending" ? (
           <>
@@ -158,7 +155,7 @@ export function LoginForm({
             setStatus("idle");
             setMessage(null);
           }}
-          className="h-10 w-full rounded-lg text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+          className="h-10 w-full rounded-xl text-sm font-medium text-slate-400 transition-colors hover:bg-white/6 hover:text-white"
         >
           Use a different email
         </button>

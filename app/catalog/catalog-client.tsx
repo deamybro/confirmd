@@ -135,7 +135,7 @@ export function CatalogClient({
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight text-slate-950">
+        <h1 className="text-2xl font-extrabold tracking-tight text-white">
           Catalog
         </h1>
         <p className="mt-1 text-sm text-[var(--text-muted)]">
@@ -153,7 +153,7 @@ export function CatalogClient({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Item name (e.g. 20,000mAh Powerbank)"
-            className="h-11 rounded-xl border border-[var(--border-strong)] px-3 text-sm focus:border-[var(--accent)] focus:outline-none sm:col-span-6"
+            className="input-dark h-11 rounded-xl px-3.5 text-sm sm:col-span-6"
           />
           <input
             type="text"
@@ -161,12 +161,12 @@ export function CatalogClient({
             value={priceNaira}
             onChange={(e) => setPriceNaira(e.target.value)}
             placeholder="Price (₦)"
-            className="h-11 rounded-xl border border-[var(--border-strong)] px-3 text-sm tabular-nums focus:border-[var(--accent)] focus:outline-none sm:col-span-3"
+            className="input-dark h-11 rounded-xl px-3.5 text-sm tabular-nums sm:col-span-3"
           />
           <button
             type="submit"
             disabled={busy}
-            className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 text-sm font-semibold text-white hover:bg-[var(--accent-hover)] disabled:opacity-60 sm:col-span-3"
+            className="btn-primary inline-flex h-11 items-center justify-center gap-1.5 rounded-xl px-4 text-sm font-bold disabled:opacity-60 sm:col-span-3"
           >
             {busy ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -177,7 +177,7 @@ export function CatalogClient({
           </button>
         </div>
         {error ? (
-          <p role="alert" className="text-xs text-red-700">
+          <p role="alert" className="text-xs text-rose-300">
             {error}
           </p>
         ) : null}
@@ -185,9 +185,11 @@ export function CatalogClient({
 
       <section className="card-elevated overflow-hidden rounded-3xl">
         {items.length === 0 ? (
-          <div className="flex flex-col items-center justify-center px-4 py-10 text-center">
-            <Tag className="h-7 w-7 text-slate-300" aria-hidden="true" />
-            <p className="mt-2 text-sm font-medium text-slate-800">
+          <div className="flex flex-col items-center justify-center px-4 py-12 text-center">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/6 text-slate-400">
+              <Tag className="h-6 w-6" aria-hidden="true" />
+            </div>
+            <p className="mt-3 text-sm font-bold text-white">
               No catalog items yet
             </p>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">
@@ -195,11 +197,11 @@ export function CatalogClient({
             </p>
           </div>
         ) : (
-          <ul className="divide-y divide-[var(--border)]">
+          <ul className="divide-y divide-white/8">
             {items.map((item) => {
               const isEditing = editingId === item.id;
               return (
-                <li key={item.id} className="px-4 py-3">
+                <li key={item.id} className="px-4 py-3.5">
                   {isEditing ? (
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-12 sm:items-center">
                       <input
@@ -207,7 +209,7 @@ export function CatalogClient({
                         value={editName}
                         onChange={(e) => setEditName(e.target.value)}
                         aria-label="Edit item name"
-                        className="h-10 rounded-lg border border-[var(--border-strong)] px-2.5 text-sm sm:col-span-6"
+                        className="input-dark h-10 rounded-xl px-3 text-sm sm:col-span-6"
                       />
                       <input
                         type="text"
@@ -215,7 +217,7 @@ export function CatalogClient({
                         value={editPriceNaira}
                         onChange={(e) => setEditPriceNaira(e.target.value)}
                         aria-label="Edit item price"
-                        className="h-10 rounded-lg border border-[var(--border-strong)] px-2.5 text-sm tabular-nums sm:col-span-3"
+                        className="input-dark h-10 rounded-xl px-3 text-sm tabular-nums sm:col-span-3"
                       />
                       <div className="flex items-center justify-end gap-1.5 sm:col-span-3">
                         <button
@@ -223,7 +225,7 @@ export function CatalogClient({
                           onClick={() => handleSaveEdit(item.id)}
                           disabled={savingId === item.id}
                           aria-label="Save item"
-                          className="inline-flex h-10 items-center gap-1 rounded-lg bg-[var(--accent)] px-3 text-xs font-semibold text-white hover:bg-[var(--accent-hover)] disabled:opacity-60"
+                          className="btn-primary inline-flex h-10 items-center gap-1 rounded-xl px-3 text-xs font-bold disabled:opacity-60"
                         >
                           {savingId === item.id ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -236,7 +238,7 @@ export function CatalogClient({
                           type="button"
                           onClick={cancelEdit}
                           aria-label="Cancel edit"
-                          className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] text-slate-600 hover:bg-slate-50"
+                          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 text-slate-300 hover:bg-white/8"
                         >
                           <X className="h-4 w-4" aria-hidden="true" />
                         </button>
@@ -245,10 +247,10 @@ export function CatalogClient({
                   ) : (
                     <div className="flex items-center justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-medium text-slate-900">
+                        <p className="truncate text-sm font-semibold text-white">
                           {item.name}
                         </p>
-                        <p className="text-xs text-[var(--text-muted)] tabular-nums">
+                        <p className="text-xs font-medium text-[#34F5B0] tabular-nums">
                           {formatNaira(item.price_kobo)}
                         </p>
                       </div>
@@ -257,7 +259,7 @@ export function CatalogClient({
                           type="button"
                           onClick={() => startEdit(item)}
                           aria-label={`Edit ${item.name}`}
-                          className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                          className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 hover:bg-white/8 hover:text-white"
                         >
                           <Pencil className="h-4 w-4" aria-hidden="true" />
                         </button>
@@ -266,7 +268,7 @@ export function CatalogClient({
                           onClick={() => handleDelete(item.id)}
                           disabled={deletingId === item.id}
                           aria-label={`Delete ${item.name}`}
-                          className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-600 disabled:opacity-40"
+                          className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 hover:bg-rose-500/18 hover:text-rose-300 disabled:opacity-40"
                         >
                           {deletingId === item.id ? (
                             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

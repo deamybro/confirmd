@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Turn WhatsApp and Instagram chats into shareable deal links and verify transfer screenshots against real bank alerts.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f3f5f9",
-    theme_color: "#0a1222",
+    background_color: "#060b14",
+    theme_color: "#060b14",
     icons: [
       {
         src: "/icon-192.png",

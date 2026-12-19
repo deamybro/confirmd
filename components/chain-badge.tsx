@@ -3,38 +3,28 @@ import type { ChainVerificationResult } from "@/lib/ledger";
 
 export function ChainBadge({
   check,
-  variant = "light",
 }: {
   check: ChainVerificationResult;
   variant?: "light" | "dark";
 }) {
   if (check.valid) {
-    const cls =
-      variant === "dark"
-        ? "border-[#10E59B]/35 bg-[#10E59B]/15 text-[#9FFBD7] backdrop-blur"
-        : "border-emerald-200/90 bg-emerald-50 text-emerald-800";
     return (
       <span
-        className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold tracking-tight whitespace-nowrap ${cls}`}
+        className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#10E59B]/35 bg-[#10E59B]/12 px-2.5 py-1 text-[11px] font-semibold tracking-tight text-[#9FFBD7] whitespace-nowrap backdrop-blur"
         title="Every event hash matches its parent and payload."
       >
-        <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#34F5B0]" aria-hidden="true" />
         Timeline verified
       </span>
     );
   }
 
-  const cls =
-    variant === "dark"
-      ? "border-red-300/40 bg-red-500/25 text-red-50 backdrop-blur"
-      : "border-red-200 bg-red-50 text-red-700";
-
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold tracking-tight whitespace-nowrap ${cls}`}
+      className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-rose-400/40 bg-rose-500/20 px-2.5 py-1 text-[11px] font-semibold tracking-tight text-rose-100 whitespace-nowrap backdrop-blur"
       title={check.reason ?? "Hash chain mismatch detected."}
     >
-      <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-rose-300" aria-hidden="true" />
       Timeline broken
       {check.brokenAtSeq !== null ? ` (#${check.brokenAtSeq})` : ""}
     </span>

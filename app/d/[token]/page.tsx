@@ -18,12 +18,12 @@ export default async function BuyerDealPage({ params }: PageProps) {
   if (!isSupabaseConfigured()) {
     return (
       <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-4 py-10">
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
+        <div className="rounded-2xl border border-amber-400/30 bg-amber-400/10 p-5 text-sm text-amber-100">
           <div className="flex items-center gap-2 font-semibold">
-            <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+            <AlertTriangle className="h-4 w-4 text-amber-300" aria-hidden="true" />
             Service not configured
           </div>
-          <p className="mt-1 text-xs text-amber-800">
+          <p className="mt-1 text-xs text-amber-200/80">
             Configure Supabase environment variables in <code>.env.local</code>{" "}
             to load public deal links.
           </p>
