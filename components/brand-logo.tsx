@@ -73,11 +73,13 @@ export function ConfirmdLogo({
   sublabel,
   dark = false,
   size = "md",
+  hideSublabelOnMobile = false,
 }: {
   label?: string;
   sublabel?: string;
   dark?: boolean;
   size?: "sm" | "md" | "lg";
+  hideSublabelOnMobile?: boolean;
 }) {
   const markSize =
     size === "sm" ? "h-8 w-8" : size === "lg" ? "h-10 w-10" : "h-9 w-9";
@@ -85,7 +87,7 @@ export function ConfirmdLogo({
     size === "sm" ? "text-sm" : size === "lg" ? "text-lg" : "text-[15px]";
 
   return (
-    <div className="flex min-w-0 items-center gap-2.5">
+    <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
       <ConfirmdMark className={`${markSize} shrink-0 drop-shadow-sm`} />
       <div className="min-w-0 leading-tight">
         <p
@@ -103,8 +105,8 @@ export function ConfirmdLogo({
         {sublabel ? (
           <p
             className={`truncate text-[11px] font-medium ${
-              dark ? "text-slate-300/80" : "text-[var(--text-muted)]"
-            }`}
+              hideSublabelOnMobile ? "hidden sm:block " : ""
+            }${dark ? "text-slate-300/80" : "text-[var(--text-muted)]"}`}
           >
             {sublabel}
           </p>

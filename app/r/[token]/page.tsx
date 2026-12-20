@@ -78,14 +78,19 @@ export default async function ReceiptPage({ params }: PageProps) {
   const latestHash = events?.[events.length - 1]?.hash ?? null;
 
   return (
-    <main className="mx-auto min-h-dvh w-full max-w-xl px-4 py-6 sm:py-10">
+    <main className="mx-auto min-h-dvh w-full max-w-2xl px-3.5 py-5 sm:px-6 sm:py-10">
       <div className="no-print mb-4 flex items-center justify-between gap-2">
-        <ConfirmdLogo dark size="sm" sublabel="Official verification receipt" />
+        <ConfirmdLogo
+          dark
+          size="sm"
+          sublabel="Official verification receipt"
+          hideSublabelOnMobile
+        />
         <PrintReceiptButton />
       </div>
 
-      <article className="print-sheet card-elevated overflow-hidden rounded-3xl">
-        <header className="hero-obsidian px-6 py-7 text-white sm:px-8">
+      <article className="print-sheet card-elevated overflow-hidden rounded-2xl sm:rounded-3xl">
+        <header className="hero-obsidian px-4 py-6 text-white sm:px-8 sm:py-7">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               <div className="glass-pill inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#9FFBD7]">
@@ -109,7 +114,7 @@ export default async function ReceiptPage({ params }: PageProps) {
               <p className="text-[11px] font-medium uppercase tracking-wider text-slate-300/75">
                 Total verified
               </p>
-              <p className="mt-0.5 text-3xl font-extrabold tracking-tight text-white tabular-nums sm:text-4xl">
+              <p className="mt-0.5 break-words text-[clamp(1.75rem,7vw,2.5rem)] font-extrabold leading-none tracking-tight text-white tabular-nums">
                 {formatNaira(deal.total_kobo)}
               </p>
             </div>
@@ -117,8 +122,8 @@ export default async function ReceiptPage({ params }: PageProps) {
           </div>
         </header>
 
-        <div className="p-6 sm:p-8">
-          <dl className="print-light grid grid-cols-2 gap-3 rounded-2xl border border-white/10 bg-[#121e33]/75 p-4 text-xs">
+        <div className="p-4 sm:p-8">
+          <dl className="print-light grid grid-cols-1 gap-3 rounded-2xl border border-white/10 bg-[#121e33]/75 p-3.5 text-xs sm:grid-cols-2 sm:p-4">
             <div>
               <dt className="font-medium text-[var(--text-muted)]">Buyer</dt>
               <dd className="mt-0.5 font-semibold text-white print:text-slate-900">

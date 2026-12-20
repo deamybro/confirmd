@@ -338,8 +338,8 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
-        <section className="card-elevated space-y-4 rounded-3xl p-5 lg:col-span-5">
+      <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-12 md:items-start">
+        <section className="card-elevated space-y-4 rounded-2xl p-4 sm:rounded-3xl sm:p-5 md:col-span-5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#10E59B]/14 text-[#34F5B0] ring-1 ring-[#10E59B]/25">
@@ -425,9 +425,9 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
 
         <form
           onSubmit={handleSaveDeal}
-          className="card-elevated overflow-hidden rounded-3xl lg:sticky lg:top-20 lg:col-span-7"
+          className="card-elevated overflow-hidden rounded-2xl sm:rounded-3xl md:sticky md:top-20 md:col-span-7"
         >
-          <div className="space-y-4 p-5 sm:p-6">
+          <div className="space-y-4 p-4 sm:p-6">
             <h2 className="text-sm font-bold text-white">
               Review & confirm deal terms
             </h2>
@@ -591,7 +591,7 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
             ) : null}
           </div>
 
-          <div className="hero-obsidian flex flex-wrap items-center justify-between gap-4 border-t border-white/10 px-5 py-4 text-white sm:px-6">
+          <div className="hero-obsidian flex flex-col gap-3 border-t border-white/10 px-4 py-4 text-white sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <div>
               <p className="text-[11px] font-medium uppercase tracking-wider text-slate-300/75">
                 Deal total
@@ -603,7 +603,7 @@ export function NewDealClient({ catalogCount }: { catalogCount: number }) {
             <button
               type="submit"
               disabled={saving}
-              className="btn-primary inline-flex h-12 items-center justify-center gap-2 rounded-2xl px-5 text-sm font-bold disabled:opacity-60"
+              className="btn-primary inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl px-5 text-sm font-bold disabled:opacity-60 sm:w-auto"
             >
               {saving ? (
                 <>

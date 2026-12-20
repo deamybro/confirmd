@@ -145,7 +145,7 @@ export function CatalogClient({
 
       <form
         onSubmit={handleAdd}
-        className="card-elevated space-y-3 rounded-3xl p-5"
+        className="card-elevated space-y-3 rounded-2xl p-4 sm:rounded-3xl sm:p-5"
       >
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-12">
           <input

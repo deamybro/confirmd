@@ -322,12 +322,12 @@ export function DealDetailClient({
         <ChainBadge check={chainCheck} />
       </div>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
-        <div className="space-y-5 lg:col-span-7">
-          <section className="card-elevated overflow-hidden rounded-3xl">
-            <div className="hero-obsidian px-5 py-6 text-white sm:px-6">
+      <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-12 md:items-start">
+        <div className="min-w-0 space-y-4 sm:space-y-5 md:col-span-7">
+          <section className="card-elevated overflow-hidden rounded-2xl sm:rounded-3xl">
+            <div className="hero-obsidian px-4 py-5 text-white sm:px-6 sm:py-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-medium text-slate-300/85">
                     {initialDeal.buyer_name || "Customer"}
                     {initialDeal.delivery_location ? (
@@ -337,14 +337,14 @@ export function DealDetailClient({
                       </span>
                     ) : null}
                   </p>
-                  <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-white tabular-nums sm:text-4xl">
+                  <h1 className="mt-1 break-words text-[clamp(1.75rem,7vw,2.5rem)] font-extrabold leading-none tracking-tight text-white tabular-nums">
                     {formatNaira(initialDeal.total_kobo)}
                   </h1>
                 </div>
                 <StatusBadge status={status} />
               </div>
 
-              <div className="mt-5 rounded-2xl bg-white/6 px-3.5 py-3.5 ring-1 ring-white/10">
+              <div className="mt-5 rounded-2xl bg-white/6 px-2 py-3 ring-1 ring-white/10 sm:px-3.5 sm:py-3.5">
                 <DealStepper status={status} />
               </div>
             </div>
@@ -488,8 +488,8 @@ export function DealDetailClient({
           ) : null}
         </div>
 
-        <div className="space-y-5 lg:sticky lg:top-20 lg:col-span-5">
-          <section className="card-elevated rounded-3xl p-5">
+        <div className="min-w-0 space-y-4 sm:space-y-5 md:sticky md:top-20 md:col-span-5">
+          <section className="card-elevated rounded-2xl p-4 sm:rounded-3xl sm:p-5">
             <div className="flex items-center gap-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#10E59B]/14 text-[#34F5B0] ring-1 ring-[#10E59B]/25">
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />

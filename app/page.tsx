@@ -40,6 +40,7 @@ export default async function DashboardPage() {
       businessName={profile?.business_name}
       userEmail={user.email}
       activeNav="deals"
+      wide
     >
       <DashboardClient deals={deals ?? []} appBaseUrl={getAppBaseUrl()} />
     </AppShell>

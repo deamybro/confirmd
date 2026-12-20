@@ -7,10 +7,11 @@ export function PrintReceiptButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="no-print btn-primary inline-flex h-10 items-center justify-center gap-1.5 rounded-xl px-4 text-sm font-bold"
+      className="no-print btn-primary inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-bold sm:h-10 sm:px-4 sm:text-sm"
     >
       <Printer className="h-4 w-4" aria-hidden="true" />
-      Print / Save PDF
+      <span className="sm:hidden">Print</span>
+      <span className="hidden sm:inline">Print / Save PDF</span>
     </button>
   );
 }

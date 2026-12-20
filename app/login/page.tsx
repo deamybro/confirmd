@@ -22,17 +22,17 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
       : null;
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-5xl items-center px-4 py-8 sm:px-6 sm:py-12">
-      <div className="grid w-full grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
-        <section className="hero-obsidian relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 p-6 text-white sm:p-8 lg:col-span-6">
+    <main className="mx-auto flex min-h-dvh w-full max-w-5xl items-center px-3.5 py-6 sm:px-6 sm:py-12">
+      <div className="grid w-full grid-cols-1 gap-4 sm:gap-6 md:grid-cols-12 md:items-stretch">
+        <section className="hero-obsidian relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 p-5 text-white sm:rounded-3xl sm:p-8 md:col-span-6">
           <div>
             <ConfirmdLogo
               dark
-              size="lg"
+              size="md"
               sublabel="Proof layer for Nigerian sellers"
             />
 
-            <h1 className="mt-7 text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] text-white sm:text-4xl">
+            <h1 className="mt-5 text-[clamp(1.65rem,5vw,2.35rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white sm:mt-7">
               Catch fake alerts before goods leave your hand.
             </h1>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-300/85">
@@ -94,7 +94,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           </div>
         </section>
 
-        <section className="card-elevated flex flex-col justify-center rounded-3xl p-6 sm:p-9 lg:col-span-6">
+        <section className="card-elevated flex flex-col justify-center rounded-2xl p-5 sm:rounded-3xl sm:p-9 md:col-span-6">
           <div className="mb-6 space-y-1.5">
             <h2 className="text-2xl font-bold tracking-tight text-white">
               Sign in to your seller desk

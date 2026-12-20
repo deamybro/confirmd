@@ -98,41 +98,41 @@ export function DashboardClient({
 
   return (
     <div className="space-y-6">
-      <section className="hero-obsidian overflow-hidden rounded-3xl border border-white/10 p-5 text-white sm:p-7">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
+      <section className="hero-obsidian overflow-hidden rounded-2xl border border-white/10 p-4 text-white sm:rounded-3xl sm:p-7">
+        <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
+          <div className="min-w-0">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#34F5B0]">
               <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
               Verified volume
             </div>
-            <p className="mt-1.5 text-3xl font-extrabold tracking-[-0.03em] text-white tabular-nums sm:text-4xl">
+            <p className="mt-1.5 break-words text-[clamp(1.75rem,7vw,2.5rem)] font-extrabold leading-none tracking-[-0.03em] text-white tabular-nums">
               {formatNairaCompact(verifiedTotalKobo)}
             </p>
           </div>
 
           <Link
             href="/new"
-            className="btn-primary inline-flex h-11 items-center gap-1.5 rounded-2xl px-4 text-sm font-bold"
+            className="btn-primary inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl px-3.5 text-xs font-bold sm:h-11 sm:rounded-2xl sm:px-4 sm:text-sm"
           >
             <Plus className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
             New deal
           </Link>
         </div>
 
-        <div className="mt-6 grid grid-cols-3 gap-2.5 sm:gap-3">
-          <div className="rounded-2xl bg-white/6 px-3 py-2.5 ring-1 ring-white/10">
+        <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-6 sm:grid-cols-3 sm:gap-3">
+          <div className="col-span-2 min-w-0 rounded-2xl bg-white/6 px-3.5 py-2.5 ring-1 ring-white/10 sm:col-span-1">
             <p className="text-[11px] font-medium text-slate-300/75">Unpaid</p>
-            <p className="mt-0.5 text-base font-bold text-amber-300 tabular-nums sm:text-lg">
+            <p className="mt-0.5 break-words text-base font-bold text-amber-300 tabular-nums sm:text-lg">
               {formatNairaCompact(unpaidTotalKobo)}
             </p>
           </div>
-          <div className="rounded-2xl bg-white/6 px-3 py-2.5 ring-1 ring-white/10">
+          <div className="min-w-0 rounded-2xl bg-white/6 px-3.5 py-2.5 ring-1 ring-white/10">
             <p className="text-[11px] font-medium text-slate-300/75">Active</p>
             <p className="mt-0.5 text-base font-bold text-white tabular-nums sm:text-lg">
               {activeDeals.length}
             </p>
           </div>
-          <div className="rounded-2xl bg-white/6 px-3 py-2.5 ring-1 ring-white/10">
+          <div className="min-w-0 rounded-2xl bg-white/6 px-3.5 py-2.5 ring-1 ring-white/10">
             <p className="text-[11px] font-medium text-slate-300/75">Flagged</p>
             <p
               className={`mt-0.5 text-base font-bold tabular-nums sm:text-lg ${
@@ -164,7 +164,7 @@ export function DashboardClient({
         <div
           role="tablist"
           aria-label="Deal status filter"
-          className="inline-flex h-11 items-center rounded-2xl border border-white/10 bg-[#0d1626] p-1"
+          className="grid w-full grid-cols-3 rounded-2xl border border-white/10 bg-[#0d1626] p-1 sm:inline-flex sm:w-auto sm:h-11 sm:items-center"
         >
           {(
             [
@@ -181,7 +181,7 @@ export function DashboardClient({
                 type="button"
                 aria-selected={active}
                 onClick={() => setTab(item.key)}
-                className={`h-9 rounded-xl px-3.5 text-xs font-semibold transition-all ${
+                className={`h-9 truncate rounded-xl px-2 text-[11px] font-semibold transition-all sm:px-3.5 sm:text-xs ${
                   active
                     ? "bg-[#10E59B] text-[#06131c] shadow-sm"
                     : "text-slate-300 hover:bg-white/6 hover:text-white"
@@ -221,7 +221,7 @@ export function DashboardClient({
           ) : null}
         </section>
       ) : (
-        <ul className="space-y-3">
+        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-3.5">
           {visibleDeals.map((deal) => {
             const reminderUrl = buildWhatsAppReminderUrl({
               buyerName: deal.buyer_name,
@@ -281,7 +281,7 @@ export function DashboardClient({
                   </div>
 
                   {tab === "unpaid" ? (
-                    <div className="mt-3 pl-[54px]">
+                    <div className="mt-3 sm:pl-[54px]">
                       <a
                         href={reminderUrl}
                         target="_blank"

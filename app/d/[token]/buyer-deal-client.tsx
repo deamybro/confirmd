@@ -199,14 +199,15 @@ export function BuyerDealClient({
     <div className="min-h-dvh pb-12">
       {/* Frosted dark brand bar */}
       <header className="sticky top-0 z-20 border-b border-[var(--border)] bg-[#060b14]/82 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-4xl items-center justify-between gap-3 px-4 sm:px-6">
+        <div className="mx-auto flex h-14 sm:h-16 max-w-6xl items-center justify-between gap-2 px-3.5 sm:px-6 lg:px-8">
           <ConfirmdLogo
             dark
             size="sm"
             sublabel="Verified deal link · No login needed"
+            hideSublabelOnMobile
           />
-          <div className="flex items-center gap-2">
-            <span className="hidden rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[10px] font-medium text-slate-300 sm:inline-flex">
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="hidden rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[10px] font-medium text-slate-300 md:inline-flex">
               <Lock className="mr-1 h-3 w-3 text-[#34F5B0]" aria-hidden="true" />
               {token.slice(0, 8)}
             </span>
@@ -215,12 +216,12 @@ export function BuyerDealClient({
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+      <main className="mx-auto w-full max-w-6xl px-3.5 py-5 sm:px-6 sm:py-8 lg:px-8">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-12 md:items-start">
           {/* LEFT: Deep Midnight hero order card */}
-          <div className="space-y-4 lg:col-span-7">
-            <section className="card-elevated overflow-hidden rounded-3xl">
-              <div className="hero-obsidian px-5 py-6 text-white sm:px-7 sm:py-7">
+          <div className="min-w-0 space-y-4 md:col-span-7">
+            <section className="card-elevated overflow-hidden rounded-2xl sm:rounded-3xl">
+              <div className="hero-obsidian px-4 py-5 text-white sm:px-7 sm:py-7">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-sm font-bold tracking-tight text-[#34F5B0] ring-1 ring-white/18">
@@ -247,12 +248,12 @@ export function BuyerDealClient({
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-[#34F5B0]">
                     Total due
                   </p>
-                  <p className="mt-1 text-4xl font-extrabold tracking-[-0.03em] text-white tabular-nums sm:text-[44px]">
+                  <p className="mt-1 break-words text-[clamp(1.85rem,7.5vw,2.75rem)] font-extrabold leading-none tracking-[-0.03em] text-white tabular-nums">
                     {formatNaira(initialDeal.total_kobo)}
                   </p>
                 </div>
 
-                <div className="mt-6 rounded-2xl bg-white/6 px-3.5 py-3.5 ring-1 ring-white/10">
+                <div className="mt-5 rounded-2xl bg-white/6 px-2 py-3 ring-1 ring-white/10 sm:mt-6 sm:px-4 sm:py-3.5">
                   <DealStepper status={status} />
                 </div>
 
@@ -269,7 +270,7 @@ export function BuyerDealClient({
               </div>
 
               {/* Dark recessed itemized breakdown */}
-              <div className="p-5 sm:p-6">
+              <div className="p-4 sm:p-6">
                 <div className="mb-3 flex items-center justify-between">
                   <h1 className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                     Order summary
@@ -284,17 +285,17 @@ export function BuyerDealClient({
                   {initialDeal.items.map((item, idx) => (
                     <div
                       key={`${item.name}-${idx}`}
-                      className="flex items-center justify-between gap-3 px-4 py-3.5 text-sm"
+                      className="flex items-start justify-between gap-3 px-3.5 py-3 text-sm sm:items-center sm:px-4 sm:py-3.5"
                     >
-                      <div className="min-w-0">
-                        <p className="truncate font-semibold text-white">
+                      <div className="min-w-0 flex-1">
+                        <p className="break-words font-semibold text-white">
                           {item.name}
                         </p>
                         <p className="text-xs text-[var(--text-muted)] tabular-nums">
                           {item.qty} × {formatNaira(item.unit_price_kobo)}
                         </p>
                       </div>
-                      <p className="shrink-0 font-semibold text-slate-100 tabular-nums">
+                      <p className="shrink-0 whitespace-nowrap font-semibold text-slate-100 tabular-nums">
                         {formatNaira(item.qty * item.unit_price_kobo)}
                       </p>
                     </div>
@@ -342,8 +343,8 @@ export function BuyerDealClient({
           </div>
 
           {/* RIGHT: Sticky Action + Timeline Rail */}
-          <div className="space-y-4 lg:sticky lg:top-20 lg:col-span-5">
-            <section className="card-elevated rounded-3xl p-5">
+          <div className="min-w-0 space-y-4 md:sticky md:top-20 md:col-span-5">
+            <section className="card-elevated rounded-2xl p-4 sm:rounded-3xl sm:p-5">
               <h2 className="text-sm font-bold tracking-tight text-white">
                 {status === "DEAL_CREATED"
                   ? "Step 1 · Confirm order terms"
@@ -503,7 +504,7 @@ export function BuyerDealClient({
             </section>
 
             {/* Dark Timeline card */}
-            <section className="card-elevated rounded-3xl p-5">
+            <section className="card-elevated rounded-2xl p-4 sm:rounded-3xl sm:p-5">
               <div className="mb-4 flex items-center justify-between gap-2">
                 <h2 className="text-sm font-bold tracking-tight text-white">
                   Order timeline

@@ -24,11 +24,11 @@ export function AppShell({
   children,
 }: AppShellProps) {
   return (
-    <div className="min-h-dvh pb-24 sm:pb-12">
+    <div className="min-h-dvh pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-12">
       <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[#060b14]/82 backdrop-blur-xl">
         <div
-          className={`mx-auto flex h-16 items-center justify-between gap-3 px-4 sm:px-6 ${
-            wide ? "max-w-5xl" : "max-w-4xl"
+          className={`mx-auto flex h-14 sm:h-16 items-center justify-between gap-2.5 sm:gap-3 px-3.5 sm:px-6 lg:px-8 ${
+            wide ? "max-w-6xl" : "max-w-5xl"
           }`}
         >
           <Link
@@ -37,8 +37,10 @@ export function AppShell({
           >
             <ConfirmdLogo
               dark
+              size="sm"
               label={businessName?.trim() || undefined}
               sublabel={userEmail ?? undefined}
+              hideSublabelOnMobile
             />
           </Link>
 
@@ -80,8 +82,8 @@ export function AppShell({
       </header>
 
       <main
-        className={`mx-auto w-full px-4 py-6 sm:px-6 ${
-          wide ? "max-w-5xl" : "max-w-4xl"
+        className={`mx-auto w-full px-3.5 py-5 sm:px-6 sm:py-7 lg:px-8 ${
+          wide ? "max-w-6xl" : "max-w-5xl"
         }`}
       >
         {children}
@@ -89,7 +91,7 @@ export function AppShell({
 
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-3 bottom-3 z-30 rounded-2xl border border-white/12 bg-[#0b1424]/92 p-1.5 shadow-[0_18px_40px_-8px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:hidden"
+        className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 rounded-2xl border border-white/12 bg-[#0b1424]/92 p-1.5 shadow-[0_18px_40px_-8px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:hidden"
       >
         <div className="grid grid-cols-3 gap-1">
           {NAV_ITEMS.map((item) => {
